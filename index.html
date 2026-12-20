@@ -113,6 +113,7 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .ev a{font-weight:600;font-size:15px;margin-top:4px;color:var(--redInk)}
 :root[data-theme=dark] .ev a{color:#ff7b81}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev a{color:#ff7b81}}
+.more{display:block;margin:20px auto 0;font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .empty{background:var(--card);border-radius:16px;padding:24px;text-align:center;color:var(--soft)}
 footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:4px 0;max-width:80ch}
@@ -182,7 +183,7 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
 
 <main class="band">
   <div class="wrap">
-    <h2>Próximos torneos</h2>
+    <h2>Próximos torneos en el mapa</h2>
     <p class="count" id="count">Cargando torneos…</p>
     <div id="list"></div>
   </div>
@@ -340,13 +341,24 @@ function card(e) {
     <div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
   </article>`;
 }
-function drawList() {
-  const nc = shown.filter(e => e.type === 'cup').length, nh = shown.length - nc;
-  $('count').textContent = shown.length ? `${shown.length} torneos: ${nc} Cups y ${nh} Challenges.` : '';
-  if (!shown.length) { $('list').innerHTML = `<div class="empty">${events.length ? 'Ningún torneo con estos filtros. Prueba a ampliar las fechas o quitar la comunidad.' : 'Todavía no hay torneos cargados.'}</div>`; return; }
+// La lista enseña solo los torneos de las tiendas que se ven en el mapa, de 10 en 10
+const PAGE = 10;
+let lim = PAGE, listed = [];
+function drawList(more) {
+  lim = more ? lim + PAGE : PAGE;
+  const bb = map.getBounds();
+  listed = shown.filter(e => bb.contains([e.lat, e.lon]));
+  const nc = listed.filter(e => e.type === 'cup').length, nh = listed.length - nc;
+  $('count').textContent = listed.length ? `${listed.length} torneo${listed.length === 1 ? '' : 's'} en la zona del mapa: ${nc} Cup${nc === 1 ? '' : 's'} y ${nh} Challenge${nh === 1 ? '' : 's'}.` : '';
+  if (!listed.length) {
+    $('list').innerHTML = `<div class="empty">${!events.length ? 'Todavía no hay torneos cargados.' : shown.length ? 'No hay torneos en la zona que se ve en el mapa. Aléjate o muévete para ver más.' : 'Ningún torneo con estos filtros. Prueba a ampliar las fechas o quitar la comunidad.'}</div>`;
+    return;
+  }
   const by = new Map();
-  for (const e of shown) { const k = e.d.toDateString(); if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
-  $('list').innerHTML = [...by.values()].map(a => `<section class="day"><h3>${esc(cap(fDay(a[0].d)))} · ${a.length}</h3><div class="cards">${a.map(card).join('')}</div></section>`).join('');
+  for (const e of listed.slice(0, lim)) { const k = e.d.toDateString(); if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
+  const left = listed.length - lim;
+  $('list').innerHTML = [...by.values()].map(a => `<section class="day"><h3>${esc(cap(fDay(a[0].d)))}</h3><div class="cards">${a.map(card).join('')}</div></section>`).join('') +
+    (left > 0 ? `<button type="button" class="more" id="more">Ver más torneos (quedan ${left})</button>` : '');
 }
 function drawSide() {
   const up = events.filter(e => e.d >= today());
@@ -434,10 +446,11 @@ $('kms').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('meinfo').addEventListener('click', e => { if (e.target.id === 'meclear') { st.me = null; $('where').value = ''; apply(); map.fitBounds(SPAIN); } });
 $('region').addEventListener('change', () => { if (st.me) { st.me = null; $('where').value = ''; apply(); } });
 
-$('list').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) showOnMap(b.dataset.k); });
+$('list').addEventListener('click', e => { if (e.target.id === 'more') return drawList(true); const b = e.target.closest('button[data-k]'); if (b) showOnMap(b.dataset.k); });
 // El radio sigue al zoom: al alejarte crece (10, 25, 50, 100, 250 km y luego toda España); al acercarte se reduce.
 const STEPS = [10, 25, 50, 100, 250];
 let auto = false; // true mientras el propio radar mueve el mapa
+map.on('moveend', () => drawList());
 // Si tu ubicación está en pantalla, el radio se ajusta al zoom. Si te mueves a otra zona, pasa a "Sin límite".
 map.on('moveend', () => {
   if (auto) { auto = false; return; }
@@ -455,7 +468,7 @@ map.on('click', e => {
   setPicking(false); setMe({ lat: e.latlng.lat, lon: e.latlng.lng, name: 'tu posición en el mapa' });
 });
 
-addEventListener('claude:export', e => e.detail.setRows('#list', shown.map(x => ({
+addEventListener('claude:export', e => e.detail.setRows('#list', listed.map(x => ({
   Fecha: fDay(x.d), Hora: hasTime(x.d) ? fTime(x.d) : '', Tipo: label(x.type), Torneo: x.name, Tienda: x.store, Ciudad: x.city, Comunidad: x.region, Distancia: x.dist != null ? fKm(x.dist) : '', 'Ficha oficial': x.url || '', Mapa: x.maps || ''
 }))));
 
