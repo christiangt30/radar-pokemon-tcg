@@ -91,9 +91,6 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{ou
 .meinfo button{font:600 14px Inter,sans-serif;background:none;border:0;padding:0;color:var(--soft);text-decoration:underline;cursor:pointer}
 .dist{font-weight:600;color:var(--ink)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.next{border-radius:16px;background:var(--bg);padding:12px 14px}
-.next small{color:var(--soft);font-size:13px}
-.next b{display:block;font:700 19px/1.2 "Chakra Petch",sans-serif;margin:2px 0}
 .reset{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;justify-self:start;padding:0}
 main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .count{color:var(--soft);margin:0 0 12px}
@@ -175,7 +172,6 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
         <p class="meinfo" id="meinfo">Elige tu ciudad o marca tu posición en el mapa para ver solo los torneos que tienes cerca.</p>
       </div>
       <div><label for="q">Tienda o ciudad</label><input id="q" type="search" placeholder="Ej. Sevilla, Gijón, nombre de la tienda…" autocomplete="off"></div>
-      <div class="next" id="next"></div>
       <button type="button" class="reset" id="reset">Quitar filtros</button>
     </form>
   </div>
@@ -362,10 +358,6 @@ function drawList(more) {
 }
 function drawSide() {
   const up = events.filter(e => e.d >= today());
-  const n = shown[0] || null;
-  $('next').innerHTML = n
-    ? `<small>Lo siguiente en el radar</small><b>${label(n.type)} · ${esc(n.store)}</b><span>${esc(cap(fDay(n.d)))}${hasTime(n.d) ? ', ' + esc(fTime(n.d)) : ''} · ${esc(n.city)}</span>`
-    : `<small>Lo siguiente en el radar</small><b>Nada con estos filtros</b>`;
   const c = up.filter(e => e.type === 'cup').length;
   $('stats').innerHTML = [[c, 'Cups'], [up.length - c, 'Challenges'], [new Set(up.map(gkey)).size, 'Tiendas']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
