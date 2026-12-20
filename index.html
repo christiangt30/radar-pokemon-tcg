@@ -27,10 +27,19 @@ header{background:var(--red);color:#fff}
 header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,50px)}
 header p{margin:6px 0 0;max-width:60ch;color:#ffffff}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{background:var(--red2);border-radius:14px;padding:8px 14px;min-width:96px}
-.stat b{display:block;font:700 30px/1.1 "Chakra Petch",sans-serif}
+.stats{display:flex;gap:8px;flex-wrap:nowrap}
+.stat{background:var(--red2);border-radius:12px;padding:6px 12px;min-width:84px}
+.stat b{display:block;font:700 26px/1.1 "Chakra Petch",sans-serif}
 .stat span{font-size:13px;color:#fff1f1}
+@media(max-width:600px){
+  header.band{padding-block:16px 12px}
+  header .wrap{gap:10px}
+  header p{margin-top:4px;font-size:15px}
+  .stats{width:100%}
+  .stat{flex:1 1 0;min-width:0;padding:5px 8px;text-align:center}
+  .stat b{font-size:21px;line-height:1.05}
+  .stat span{white-space:nowrap;line-height:1.2}
+}
 .top{background:var(--red);padding-top:0}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -346,7 +355,7 @@ function drawSide() {
     ? `<small>Lo siguiente en el radar</small><b>${label(n.type)} · ${esc(n.store)}</b><span>${esc(cap(fDay(n.d)))}${hasTime(n.d) ? ', ' + esc(fTime(n.d)) : ''} · ${esc(n.city)}</span>`
     : `<small>Lo siguiente en el radar</small><b>Nada con estos filtros</b>`;
   const c = up.filter(e => e.type === 'cup').length;
-  $('stats').innerHTML = [[c, 'Cups anunciadas'], [up.length - c, 'Challenges anunciados'], [new Set(up.map(gkey)).size, 'Tiendas']]
+  $('stats').innerHTML = [[c, 'Cups'], [up.length - c, 'Challenges'], [new Set(up.map(gkey)).size, 'Tiendas']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   document.querySelectorAll('#types button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === st.type));
 }
