@@ -188,13 +188,13 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// --- Mapa (Leaflet + calles de CARTO / OpenStreetMap) ---
+// --- Mapa (Leaflet + calles de OpenStreetMap) ---
 const SPAIN = [[27.5, -18.3], [43.9, 4.4]];
 const map = L.map('map', { zoomControl: false, minZoom: 4, maxZoom: 18, zoomSnap: 0.5 });
 L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
-const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd', maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'
 }).addTo(map);
 let tileErr = false;
 tiles.on('tileerror', () => { if (!tileErr) { tileErr = true; $('hint').textContent = 'No se han podido cargar las calles del mapa. Los torneos siguen marcados; prueba a recargar la página.'; } });
