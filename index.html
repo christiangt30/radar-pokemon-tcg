@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar Pokémon TCG</title>
-<meta name="claude:search" content="Radar de torneos de Pokémon TCG en España: un mapa de calles con zoom, parecido a Google Maps, con un punto por cada tienda con League Cups o League Challenges; al pulsar un punto se abre una burbuja con el torneo. Debajo, la lista de torneos por fecha, con filtros por tipo, comunidad autónoma, fechas y tienda o ciudad. Parece un localizador de eventos o una agenda de torneos de cartas.">
+<meta name="claude:search" content="Radar de torneos de Pokémon TCG en España: un mapa de calles con zoom, parecido a Google Maps, con un punto por cada tienda con League Cups o League Challenges; al pulsar un punto se abre una burbuja con el torneo. Debajo, la lista de torneos por fecha, con filtros por tipo, comunidad autónoma, fechas y distancia a tu ubicación. Parece un localizador de eventos o una agenda de torneos de cartas.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,6 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
         </div>
         <p class="meinfo" id="meinfo">Elige tu ciudad o marca tu posición en el mapa para ver solo los torneos que tienes cerca.</p>
       </div>
-      <div><label for="q">Tienda o ciudad</label><input id="q" type="search" placeholder="Ej. Sevilla, Gijón, nombre de la tienda…" autocomplete="off"></div>
       <button type="button" class="reset" id="reset">Quitar filtros</button>
     </form>
   </div>
@@ -368,8 +367,7 @@ function drawSide() {
 $('types').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.type = b.dataset.t; apply(); } });
 $('region').addEventListener('change', e => { st.region = e.target.value; closePop(); apply(); fitRegion(); });
 $('range').addEventListener('change', e => { st.range = e.target.value; apply(); });
-$('q').addEventListener('input', e => { st.q = e.target.value; apply(); });
-$('reset').addEventListener('click', () => { Object.assign(st, { type: 'comp', region: '', range: '0', q: '', me: null, km: 50 }); setPicking(false); $('where').value = ''; $('region').value = ''; $('range').value = '0'; $('q').value = ''; closePop(); apply(); map.fitBounds(SPAIN); });
+$('reset').addEventListener('click', () => { Object.assign(st, { type: 'comp', region: '', range: '0', q: '', me: null, km: 50 }); setPicking(false); $('where').value = ''; $('region').value = ''; $('range').value = '0'; closePop(); apply(); map.fitBounds(SPAIN); });
 // --- Cerca de ti ---
 // Al entrar se pide la ubicación al navegador. Donde esté bloqueada (como dentro de Claude), queda la ciudad o el mapa.
 function recenter() { st.km = st.km || 50; closePop(); apply(); fitMe(); }
@@ -465,7 +463,7 @@ addEventListener('claude:export', e => e.detail.setRows('#list', listed.map(x =>
 }))));
 
 // --- Carga de datos ---
-$('q').value = st.q; $('range').value = st.range;
+$('range').value = st.range;
 fetch('events.json').then(r => r.json()).then(data => {
   events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
   const regions = [...new Set(events.map(e => e.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
