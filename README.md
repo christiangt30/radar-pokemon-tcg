@@ -12,3 +12,7 @@ En el repositorio: **Settings → Pages → Build and deployment**, elige la ram
 Web de fans, sin relación oficial con Nintendo, The Pokémon Company ni Play! Pokémon.
 
 Desarrollado por Christian Gutiérrez.
+
+## Actualización automática
+
+Cada lunes, la acción **Actualizar torneos** (`.github/workflows/actualizar-torneos.yml`) ejecuta `scripts/update_events.py`: descarga los Challenges y Cups de TCG de España desde pokedata.ovh, regenera `events.json` y, si hay cambios, los sube. Para lanzarla a mano: pestaña **Actions → Actualizar torneos → Run workflow**.
