@@ -57,6 +57,11 @@ header p{margin:6px 0 0;max-width:60ch;color:#ffe3e3}
 .tp .links{display:flex;gap:14px;flex-wrap:wrap}
 .tp .links a{color:#c0151f;font-weight:600}
 .leaflet-bar a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important}
+.leaflet-bar a.loc{display:grid!important;place-items:center;color:#5b5f66}
+.leaflet-bar a.loc svg{width:22px;height:22px}
+.leaflet-bar a.loc.on{color:#1a73e8}
+.leaflet-bar a.loc.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .panel{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:14px}
 .panel h2{font-size:22px}
 label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
@@ -102,7 +107,7 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:4px 0;max-width:80ch}
 footer .by{margin-top:14px;color:var(--ink);font-weight:600}
-@media(prefers-reduced-motion:reduce){.pin.soon::after{animation:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){.pin.soon::after,.leaflet-bar a.loc.busy svg{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -192,6 +197,22 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const SPAIN = [[27.5, -18.3], [43.9, 4.4]];
 const map = L.map('map', { zoomControl: false, minZoom: 4, maxZoom: 18, zoomSnap: 0.5 });
 L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
+// Botón "Volver a mi ubicación", encima del zoom, como en Google Maps
+let locBtn = null;
+const LocateCtl = L.Control.extend({
+  options: { position: 'bottomright' },
+  onAdd() {
+    const box = L.DomUtil.create('div', 'leaflet-bar');
+    locBtn = L.DomUtil.create('a', 'loc', box);
+    locBtn.href = '#'; locBtn.title = 'Volver a mi ubicación';
+    locBtn.setAttribute('role', 'button'); locBtn.setAttribute('aria-label', 'Volver a mi ubicación');
+    locBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>';
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.on(locBtn, 'click', e => { L.DomEvent.preventDefault(e); locate(); });
+    return box;
+  }
+});
+new LocateCtl().addTo(map);
 const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'
@@ -319,6 +340,23 @@ $('q').addEventListener('input', e => { st.q = e.target.value; apply(); });
 $('reset').addEventListener('click', () => { Object.assign(st, { type: 'comp', region: '', range: '0', q: '', me: null, km: 50 }); setPicking(false); $('where').value = ''; $('region').value = ''; $('range').value = '0'; $('q').value = ''; closePop(); apply(); map.fitBounds(SPAIN); });
 // --- Cerca de ti ---
 // Al entrar se pide la ubicación al navegador. Donde esté bloqueada (como dentro de Claude), queda la ciudad o el mapa.
+function recenter() { st.km = st.km || 50; closePop(); apply(); fitMe(); }
+function locMsg(t) { $('meinfo').textContent = t; $('hint').textContent = t; }
+function locate() {
+  if (!navigator.geolocation) return st.me ? recenter() : locMsg('Tu navegador no permite usar la ubicación. Escribe tu ciudad o márcala en el mapa.');
+  locBtn.classList.add('busy');
+  navigator.geolocation.getCurrentPosition(
+    pos => { locBtn.classList.remove('busy'); st.km = st.km || 50; $('where').value = ''; setMe({ lat: pos.coords.latitude, lon: pos.coords.longitude, name: 'tu ubicación' }); },
+    err => {
+      locBtn.classList.remove('busy');
+      if (st.me) return recenter();
+      locMsg(err.code === 1
+        ? 'No tenemos permiso para usar tu ubicación. Actívalo en los ajustes del navegador para esta web, o escribe tu ciudad.'
+        : 'No se ha podido obtener tu ubicación. Inténtalo de nuevo o escribe tu ciudad.');
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+  );
+}
 function askLocation() {
   if (!navigator.geolocation) return;
   $('meinfo').textContent = 'Buscando tu ubicación…';
@@ -340,6 +378,7 @@ function fitMe() {
   else map.setView([st.me.lat, st.me.lon], 8);
 }
 function drawMe() {
+  if (locBtn) locBtn.classList.toggle('on', !!st.me);
   document.querySelectorAll('#kms button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.km === st.km));
   const n = shown.length;
   $('meinfo').innerHTML = st.me
