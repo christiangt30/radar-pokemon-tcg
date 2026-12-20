@@ -40,6 +40,7 @@ header p{margin:6px 0 0;max-width:60ch;color:#ffffff}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
 .hint{color:var(--soft);font-size:13px;margin:4px 6px 2px}
 .pin{display:grid;box-sizing:border-box;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0006;font:700 12px/1 Inter,sans-serif;color:#16181c;position:relative}
+.pin.far{opacity:.45;transform:scale(.8)}
 .pin.cup{background:var(--cup)}.pin.chal{background:#14a99f;color:#fff}
 .pin.soon::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid currentColor;opacity:0;animation:ring 1.8s ease-out infinite}
 .pin.cup.soon::after{border-color:#d9a400}.pin.chal.soon::after{border-color:#14a99f}
@@ -126,7 +127,7 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
     <div class="device">
       <div id="map" role="region" aria-label="Mapa de España con las tiendas que tienen torneos"></div>
       <div class="legend"><span><i style="background:var(--cup)"></i>League Cup</span><span><i style="background:#14a99f"></i>League Challenge</span><span><i style="background:var(--red)"></i>Varias tiendas juntas</span><span><i style="background:#1a73e8"></i>Tú</span></div>
-      <p class="hint" id="hint">Pulsa un punto para ver sus torneos. Los círculos rojos agrupan tiendas cercanas: púlsalos o acércate para separarlas. Los puntos con onda tienen torneo esta semana.</p>
+      <p class="hint" id="hint">Pulsa un punto para ver sus torneos. Los círculos rojos agrupan tiendas cercanas: púlsalos o acércate para separarlas. Los puntos con onda tienen torneo esta semana y los transparentes quedan fuera de tu radio.</p>
     </div>
 
     <form class="panel" id="filters" onsubmit="return false">
@@ -260,11 +261,14 @@ function apply() {
   shown = events.filter(e => e.d >= t0 && (!t1 || e.d < t1)
     && (st.type === 'comp' || e.type === st.type)
     && (!st.region || e.region === st.region)
-    && (!q || norm([e.store, e.city, e.region, e.name].join(' ')).includes(q))
-    && (!st.me || !st.km || e.dist <= st.km));
+    && (!q || norm([e.store, e.city, e.region, e.name].join(' ')).includes(q)));
+  // El mapa enseña todas las tiendas; las que quedan fuera de tu radio salen atenuadas.
+  // La lista y los contadores solo cuentan las que están dentro del radio.
+  const inR = e => !st.me || !st.km || e.dist <= st.km;
   const m = new Map();
   for (const e of shown) { const k = gkey(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
-  groups = [...m.entries()].map(([k, evs]) => ({ k, evs, e: evs[0], cup: evs.some(x => x.type === 'cup') }));
+  groups = [...m.entries()].map(([k, evs]) => ({ k, evs, e: evs[0], cup: evs.some(x => x.type === 'cup'), far: !inR(evs[0]) }));
+  shown = shown.filter(inR);
   if (st.sel && !m.has(st.sel)) closePop();
   drawDots(); drawList(); drawSide(); drawMe();
 }
@@ -277,17 +281,32 @@ function popHtml(g) {
       <span>${esc(x.name)}</span>
       <span class="links">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(x.maps)}" target="_blank" rel="noopener">Cómo llegar</a></span></div>`).join('') + '</div>';
 }
+const gByK = new Map();
+function pinIcon(g, soonT) {
+  const n = g.evs.length, size = g.cup ? 30 : 24, soon = g.evs.some(x => x.d.getTime() < soonT);
+  return L.divIcon({ className: '', iconSize: [size, size], html: `<span class="pin ${g.cup ? 'cup' : 'chal'}${soon && !g.far ? ' soon' : ''}${g.far ? ' far' : ''}">${n > 1 ? n : ''}</span>` });
+}
 function drawDots() {
   const soonT = today().getTime() + 7 * 864e5;
-  cluster.clearLayers(); markers.clear();
-  for (const g of groups) {
-    const n = g.evs.length, size = g.cup ? 30 : 24, soon = g.evs.some(x => x.d.getTime() < soonT);
-    const icon = L.divIcon({ className: '', iconSize: [size, size], html: `<span class="pin ${g.cup ? 'cup' : 'chal'}${soon ? ' soon' : ''}">${n > 1 ? n : ''}</span>` });
-    const m = L.marker([g.e.lat, g.e.lon], { icon, title: `${g.e.store}, ${g.e.city}`, alt: `${g.e.store}: ${n} torneo${n > 1 ? 's' : ''}`, riseOnHover: true, zIndexOffset: g.cup ? 500 : 0 })
-      .bindPopup(() => popHtml(g), { maxWidth: 300, autoPanPadding: [20, 20] });
-    m.on('popupopen', () => { st.sel = g.k; });
-    m.on('popupclose', () => { if (st.sel === g.k) st.sel = null; });
-    markers.set(g.k, m); cluster.addLayer(m);
+  const old = new Map(gByK); gByK.clear();
+  for (const g of groups) gByK.set(g.k, g);
+  const same = old.size === groups.length && groups.every(g => markers.has(g.k) && old.get(g.k).evs.length === g.evs.length && old.get(g.k).cup === g.cup);
+  if (same) {
+    // Solo ha cambiado el radio: se actualiza el aspecto sin rehacer los puntos (la burbuja abierta sigue abierta)
+    for (const g of groups) if (old.get(g.k).far !== g.far || old.get(g.k).evs[0] !== g.evs[0]) {
+      const m = markers.get(g.k); m.setIcon(pinIcon(g, soonT)); m.setZIndexOffset((g.far ? 0 : 1000) + (g.cup ? 500 : 0));
+      if (m.isPopupOpen()) m.setPopupContent(popHtml(g));
+    }
+  } else {
+    cluster.clearLayers(); markers.clear();
+    for (const g of groups) {
+      const k = g.k, n = g.evs.length;
+      const m = L.marker([g.e.lat, g.e.lon], { icon: pinIcon(g, soonT), title: `${g.e.store}, ${g.e.city}`, alt: `${g.e.store}: ${n} torneo${n > 1 ? 's' : ''}`, riseOnHover: true, zIndexOffset: (g.far ? 0 : 1000) + (g.cup ? 500 : 0) })
+        .bindPopup(() => popHtml(gByK.get(k)), { maxWidth: 300, autoPanPadding: [20, 20] });
+      m.on('popupopen', () => { st.sel = k; });
+      m.on('popupclose', () => { if (st.sel === k) st.sel = null; });
+      markers.set(k, m); cluster.addLayer(m);
+    }
   }
   meLayer.clearLayers();
   if (st.me) {
@@ -410,15 +429,18 @@ $('list').addEventListener('click', e => { const b = e.target.closest('button[da
 // El radio sigue al zoom: al alejarte crece (10, 25, 50, 100, 250 km y luego toda España); al acercarte se reduce.
 const STEPS = [10, 25, 50, 100, 250];
 let auto = false; // true mientras el propio radar mueve el mapa
-map.on('zoomend', () => {
-  if (auto || !st.me) return;
+// Si tu ubicación está en pantalla, el radio se ajusta al zoom. Si te mueves a otra zona, pasa a "Sin límite".
+map.on('moveend', () => {
+  if (auto) { auto = false; return; }
+  if (!st.me) return;
   const b = map.getBounds(), lat = map.getCenter().lat;
-  const r = Math.min((b.getNorth() - b.getSouth()) * 111.2, (b.getEast() - b.getWest()) * 111.2 * Math.cos(rad(lat))) / 2;
-  let k = STEPS.filter(x => x <= r * 1.15).pop() || 10;
-  if (r > 250 * 1.6) k = 0;
+  let k = 0;
+  if (b.contains([st.me.lat, st.me.lon])) {
+    const r = Math.min((b.getNorth() - b.getSouth()) * 111.2, (b.getEast() - b.getWest()) * 111.2 * Math.cos(rad(lat))) / 2;
+    k = r > 250 * 1.6 ? 0 : STEPS.filter(x => x <= r * 1.15).pop() || 10;
+  }
   if (k !== st.km) { st.km = k; apply(); }
 });
-map.on('moveend', () => { auto = false; });
 map.on('click', e => {
   if (!st.picking) return;
   setPicking(false); setMe({ lat: e.latlng.lat, lon: e.latlng.lng, name: 'tu posición en el mapa' });
