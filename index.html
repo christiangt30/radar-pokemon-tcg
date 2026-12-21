@@ -45,6 +45,10 @@ header p{margin:6px 0 0;max-width:60ch;color:#ffffff}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .device{background:var(--card);border-radius:22px;padding:10px;box-shadow:0 10px 0 var(--red2)}
 #map{height:clamp(380px,62vh,640px);border-radius:14px;z-index:0;background:#e9eef1;font:14px/1.4 Inter,sans-serif}
+.mapbox{position:relative}
+.pickbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:6px 6px 6px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;box-shadow:0 6px 18px #0004}
+.pickbar[hidden]{display:none}
+.pickbar button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
 .legend{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;color:var(--ink);font-size:14px;padding:10px 6px 2px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
 .hint{color:var(--soft);font-size:13px;margin:4px 6px 2px}
@@ -140,7 +144,10 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
 <section class="band top">
   <div class="wrap grid">
     <div class="device">
-      <div id="map" role="region" aria-label="Mapa de España con las tiendas que tienen torneos"></div>
+      <div class="mapbox">
+        <div id="map" role="region" aria-label="Mapa de España con las tiendas que tienen torneos"></div>
+        <div class="pickbar" id="pickbar" role="status" hidden><span>Toca el mapa en el punto donde estás</span><button type="button" id="pickoff">Cancelar</button></div>
+      </div>
       <div class="legend"><span><i style="background:var(--cup)"></i>League Cup</span><span><i style="background:#14a99f"></i>League Challenge</span><span><i style="background:var(--red)"></i>Varias tiendas juntas</span><span><i style="background:#1a73e8"></i>Tú</span></div>
       <p class="hint" id="hint">Pulsa un punto para ver sus torneos. Los círculos rojos agrupan tiendas cercanas: púlsalos o acércate para separarlas. Los puntos con onda tienen torneo esta semana y los transparentes quedan fuera de tu radio.</p>
     </div>
@@ -429,8 +436,10 @@ function setMe(p) {
 }
 function setPicking(on) {
   st.picking = on; $('pick').setAttribute('aria-pressed', on); map.getContainer().classList.toggle('picking', on);
-  $('pick').textContent = on ? 'Pulsa en el mapa…' : 'Marcar en el mapa';
+  $('pickbar').hidden = !on;
 }
+$('pickoff').addEventListener('click', () => setPicking(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && st.picking) setPicking(false); });
 $('pick').addEventListener('click', () => { setPicking(!st.picking); if (st.picking) { closePop(); $('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } });
 // Desplegable de ciudades según escribes
 const where = $('where'), sugg = $('sugg');
