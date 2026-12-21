@@ -82,7 +82,15 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{ou
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .near{display:grid;gap:8px;border-radius:16px;background:var(--bg);padding:12px 14px}
 .near label{margin:0}
-.whererow{display:flex;gap:8px;flex-wrap:wrap}.whererow input{flex:1 1 180px;background:var(--card)}
+.whererow{display:flex;gap:8px;flex-wrap:wrap}.whererow input{background:var(--card)}
+.ac{position:relative;flex:1 1 180px}
+#sugg{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:1000;list-style:none;margin:0;padding:6px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 28px #0003;max-height:320px;overflow:auto}
+#sugg li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer}
+#sugg li[aria-selected=true]{background:var(--bg)}@media(hover:hover){#sugg li:hover{background:var(--bg)}}
+#sugg li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sugg li b{font-weight:700}
+#sugg li small{flex:none;font-size:13px;color:var(--soft)}
+#sugg .none{cursor:default;color:var(--soft)}#sugg .none:hover{background:none}
 .whererow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
 .whererow button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 #kms button{min-height:40px;padding:0 12px;font-size:14px;background:var(--card)}
@@ -159,8 +167,7 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
       </div>
       <div class="near">
         <label for="where">Cerca de ti</label>
-        <div class="whererow"><input id="where" type="search" list="cities" placeholder="Escribe tu ciudad" autocomplete="off"><button type="button" id="pick" aria-pressed="false">Marcar en el mapa</button></div>
-        <datalist id="cities"></datalist>
+        <div class="whererow"><div class="ac"><input id="where" type="search" placeholder="Escribe tu ciudad" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><ul id="sugg" role="listbox" aria-label="Ciudades" hidden></ul></div><button type="button" id="pick" aria-pressed="false">Marcar en el mapa</button></div>
         <div class="chips" role="group" aria-label="Radio de búsqueda" id="kms">
           <button type="button" data-km="0" aria-pressed="false">Sin límite</button>
           <button type="button" data-km="10" aria-pressed="false">10 km</button>
@@ -424,14 +431,57 @@ function setPicking(on) {
   $('pick').textContent = on ? 'Pulsa en el mapa…' : 'Marcar en el mapa';
 }
 $('pick').addEventListener('click', () => { setPicking(!st.picking); if (st.picking) { closePop(); $('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } });
-const findCity = v => { const n = norm(v).trim(); if (!n) return null; return CITY.get(n) || [...CITY.values()].find(c => norm(c.name).startsWith(n)) || null; };
-$('where').addEventListener('change', e => {
-  const c = findCity(e.target.value);
-  if (c) { e.target.value = c.name; setMe({ ...c }); }
-  else if (!e.target.value.trim()) { st.me = null; apply(); }
-  else $('meinfo').textContent = 'No encuentro esa ciudad. Prueba con la capital de provincia más cercana o marca tu posición en el mapa.';
+// Desplegable de ciudades según escribes
+const where = $('where'), sugg = $('sugg');
+let opts = [], act = -1;
+const cityCount = new Map();
+function matches(v) {
+  const n = norm(v).trim(); if (!n) return [];
+  return [...CITY.values()].map(c => {
+    const t = norm(c.name), i = t.indexOf(n);
+    const score = t.startsWith(n) ? 0 : t.split(/[\s-]+/).some(w => w.startsWith(n)) ? 1 : i >= 0 ? 2 : 9;
+    return { c, score, i };
+  }).filter(x => x.score < 9)
+    .sort((a, b) => a.score - b.score || (cityCount.get(norm(b.c.name)) || 0) - (cityCount.get(norm(a.c.name)) || 0) || a.c.name.localeCompare(b.c.name, 'es'))
+    .slice(0, 8);
+}
+function hl(name, i, len) { return i < 0 ? esc(name) : esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + len)) + '</b>' + esc(name.slice(i + len)); }
+function showSugg() {
+  const v = where.value, n = norm(v).trim();
+  opts = matches(v); act = opts.length ? 0 : -1;
+  if (!n) return hideSugg();
+  sugg.innerHTML = opts.length
+    ? opts.map((o, j) => { const k = cityCount.get(norm(o.c.name)) || 0; return `<li role="option" id="sg${j}" data-j="${j}" aria-selected="${j === act}"><span>${hl(o.c.name, o.i, n.length)}</span>${k ? `<small>${k} torneo${k === 1 ? '' : 's'}</small>` : ''}</li>`; }).join('')
+    : '<li class="none" role="option" aria-disabled="true">No encuentro esa ciudad. Prueba con una ciudad cercana o marca tu posición en el mapa.</li>';
+  sugg.hidden = false; where.setAttribute('aria-expanded', 'true');
+  where.setAttribute('aria-activedescendant', act >= 0 ? 'sg' + act : '');
+}
+function hideSugg() { sugg.hidden = true; where.setAttribute('aria-expanded', 'false'); where.removeAttribute('aria-activedescendant'); }
+function moveAct(d) {
+  if (!opts.length) return;
+  act = (act + d + opts.length) % opts.length;
+  sugg.querySelectorAll('li[data-j]').forEach(li => li.setAttribute('aria-selected', +li.dataset.j === act));
+  where.setAttribute('aria-activedescendant', 'sg' + act);
+  $('sg' + act)?.scrollIntoView({ block: 'nearest' });
+}
+function choose(j) {
+  const o = opts[j]; if (!o) return;
+  where.value = o.c.name; hideSugg(); where.blur();
+  setMe({ ...o.c });
+}
+where.addEventListener('input', showSugg);
+// En el móvil, sube el cuadro para que el teclado no tape las sugerencias
+where.addEventListener('focus', () => { if (matchMedia('(max-width: 700px)').matches) setTimeout(() => where.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250); });
+where.addEventListener('focus', () => { if (where.value.trim() && !st.me) showSugg(); });
+where.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (sugg.hidden) showSugg(); else moveAct(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moveAct(-1); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (act >= 0) choose(act); }
+  else if (e.key === 'Escape') hideSugg();
 });
-$('where').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.dispatchEvent(new Event('change')); } });
+// pointerdown evita que el cuadro pierda el foco antes de elegir
+sugg.addEventListener('pointerdown', e => { const li = e.target.closest('li[data-j]'); if (li) { e.preventDefault(); choose(+li.dataset.j); } });
+where.addEventListener('blur', () => setTimeout(hideSugg, 120));
 $('kms').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.km = +b.dataset.km; apply(); fitMe(); });
 $('meinfo').addEventListener('click', e => { if (e.target.id === 'meclear') { st.me = null; $('where').value = ''; apply(); map.fitBounds(SPAIN); } });
 $('region').addEventListener('change', () => { if (st.me) { st.me = null; $('where').value = ''; apply(); } });
@@ -470,7 +520,7 @@ fetch('events.json').then(r => r.json()).then(data => {
   $('region').insertAdjacentHTML('beforeend', regions.map(r => `<option>${esc(r)}</option>`).join(''));
   if (regions.includes(st.region)) $('region').value = st.region; else st.region = '';
   for (const e of events) if (!CITY.has(norm(e.city))) CITY.set(norm(e.city), { name: e.city, lat: e.lat, lon: e.lon });
-  $('cities').innerHTML = [...CITY.values()].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(c => `<option value="${esc(c.name)}"></option>`).join('');
+  for (const e of events) if (e.d >= today()) cityCount.set(norm(e.city), (cityCount.get(norm(e.city)) || 0) + 1);
   if (data.updated) $('updated').textContent = 'Datos actualizados el ' + parse(data.updated).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Fuente: pokedata.ovh, que recoge los torneos del localizador oficial de Play! Pokémon.';
   apply();
   askLocation();
