@@ -89,7 +89,7 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{ou
 #sugg li[aria-selected=true]{background:var(--bg)}@media(hover:hover){#sugg li:hover{background:var(--bg)}}
 #sugg li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sugg li b{font-weight:700}
-#sugg li small{flex:none;font-size:13px;color:var(--soft)}
+#sugg li small{flex:none;font-size:13px;color:var(--soft);text-align:right;max-width:45%}
 #sugg .none{cursor:default;color:var(--soft)}#sugg .none:hover{background:none}
 .whererow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
 .whererow button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -258,6 +258,7 @@ const rad = x => x * Math.PI / 180;
 const km = (a, b) => { const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 const fKm = d => d < 10 ? d.toFixed(1).replace('.', ',') + ' km' : Math.round(d) + ' km';
 const CITY = new Map("A Coruña|43.362|-8.411;Albacete|38.994|-1.858;Alicante|38.345|-0.481;Almería|36.834|-2.463;Ávila|40.656|-4.7;Badajoz|38.879|-6.97;Barcelona|41.385|2.173;Bilbao|43.263|-2.935;Burgos|42.343|-3.697;Cáceres|39.475|-6.372;Cádiz|36.527|-6.288;Castellón de la Plana|39.986|-0.051;Ciudad Real|38.985|-3.927;Córdoba|37.888|-4.779;Cuenca|40.07|-2.137;Girona|41.979|2.821;Granada|37.177|-3.599;Guadalajara|40.633|-3.167;Huelva|37.261|-6.945;Huesca|42.14|-0.409;Jaén|37.779|-3.785;Las Palmas de Gran Canaria|28.124|-15.43;León|42.599|-5.567;Lleida|41.618|0.62;Logroño|42.466|-2.445;Lugo|43.012|-7.556;Madrid|40.417|-3.704;Málaga|36.721|-4.421;Murcia|37.992|-1.131;Ourense|42.336|-7.864;Oviedo|43.362|-5.849;Palencia|42.01|-4.533;Palma|39.57|2.65;Pamplona|42.812|-1.645;Pontevedra|42.431|-8.644;Salamanca|40.97|-5.664;San Sebastián|43.318|-1.981;Santa Cruz de Tenerife|28.464|-16.251;Santander|43.462|-3.81;Segovia|40.948|-4.118;Sevilla|37.389|-5.984;Soria|41.764|-2.465;Tarragona|41.119|1.245;Teruel|40.345|-1.106;Toledo|39.863|-4.027;Valencia|39.47|-0.376;Valladolid|41.652|-4.724;Vitoria-Gasteiz|42.847|-2.672;Zamora|41.503|-5.746;Zaragoza|41.649|-0.889;Ceuta|35.889|-5.321;Melilla|35.292|-2.938;Gijón|43.532|-5.661;Vigo|42.24|-8.72;Santiago de Compostela|42.878|-8.544;Elche|38.267|-0.698;Cartagena|37.606|-0.986;Jerez de la Frontera|36.686|-6.136;Marbella|36.51|-4.883;Algeciras|36.131|-5.454;Badalona|41.45|2.247;Sabadell|41.548|2.107;Terrassa|41.563|2.009;Móstoles|40.322|-3.864;Alcalá de Henares|40.482|-3.364;Fuenlabrada|40.284|-3.794;Leganés|40.327|-3.764;Getafe|40.305|-3.733;Alcorcón|40.345|-3.824;Torrejón de Ardoz|40.458|-3.48;Alcobendas|40.547|-3.642;Benidorm|38.541|-0.123;Torrevieja|37.978|-0.683;Reus|41.155|1.107;Ibiza|38.907|1.432;Mahón|39.888|4.265;Ponferrada|42.546|-6.598;Mérida|38.916|-6.344;Talavera de la Reina|39.958|-4.833;Lorca|37.677|-1.7;Dos Hermanas|37.283|-5.921;Ferrol|43.484|-8.233;Aranjuez|40.032|-3.604".split(';').map(c => { const [n, la, lo] = c.split('|'); return [norm(n), { name: n, lat: +la, lon: +lo }]; }));
+const BIG = [...CITY.keys()];
 
 
 // --- Encuadre ---
@@ -435,15 +436,47 @@ $('pick').addEventListener('click', () => { setPicking(!st.picking); if (st.pick
 const where = $('where'), sugg = $('sugg');
 let opts = [], act = -1;
 const cityCount = new Map();
+// Lista de búsqueda: los ~8.000 municipios de municipios.json más las ciudades de CITY
+let PLACES = null, MUNI = null, placesNear = false;
+fetch('municipios.json').then(r => r.json()).then(d => { MUNI = d; PLACES = null; if (document.activeElement === where && where.value.trim()) showSugg(); }).catch(() => {});
+function places() {
+  if (PLACES) return PLACES;
+  const out = [], seen = new Set();
+  for (const [name, pi, lat, lon] of MUNI?.municipios || []) {
+    const keys = name.split('/').map(x => norm(x).trim());
+    keys.forEach(k => seen.add(k));
+    out.push({ name, prov: MUNI.provincias[pi], lat, lon, keys });
+  }
+  for (const [k, c] of CITY) if (!seen.has(k)) out.push({ ...c, keys: [k] });
+  const big = new Set(BIG);
+  for (const p of out) {
+    p.count = Math.max(0, ...p.keys.map(k => cityCount.get(k) || 0));
+    p.big = p.keys.some(k => big.has(k));
+  }
+  return PLACES = out;
+}
+// Distancia a la tienda más cercana: entre pueblos con el mismo nombre o letras, primero los que tienen torneos cerca
+function nearStores() {
+  if (placesNear || !events.length || !MUNI) return;
+  const shops = [...new Map(events.map(e => [gkey(e), e])).values()];
+  for (const p of places()) { let m = Infinity; for (const e of shops) m = Math.min(m, km(p, e)); p.near = m; }
+  placesNear = true;
+}
 function matches(v) {
   const n = norm(v).trim(); if (!n) return [];
-  return [...CITY.values()].map(c => {
-    const t = norm(c.name), i = t.indexOf(n);
-    const score = t.startsWith(n) ? 0 : t.split(/[\s-]+/).some(w => w.startsWith(n)) ? 1 : i >= 0 ? 2 : 9;
-    return { c, score, i };
-  }).filter(x => x.score < 9)
-    .sort((a, b) => a.score - b.score || (cityCount.get(norm(b.c.name)) || 0) - (cityCount.get(norm(a.c.name)) || 0) || a.c.name.localeCompare(b.c.name, 'es'))
-    .slice(0, 8);
+  nearStores();
+  const res = [];
+  for (const c of places()) {
+    let best = 9, pos = -1;
+    for (const t of c.keys) {
+      const i = t.indexOf(n); if (i < 0) continue;
+      const sc = t === n ? 0 : i === 0 ? 1 : /[\s'\-]/.test(t[i - 1]) ? 2 : 3;
+      if (sc < best) best = sc;
+    }
+    if (best < 9) { pos = norm(c.name).indexOf(n); res.push({ c, score: best, i: pos }); }
+  }
+  const tier = x => x.score === 0 ? 0 : x.score < 3 ? 1 : 2;
+  return res.sort((a, b) => tier(a) - tier(b) || b.c.count - a.c.count || a.score - b.score || b.c.big - a.c.big || (a.c.near ?? 0) - (b.c.near ?? 0) || a.c.name.localeCompare(b.c.name, 'es')).slice(0, 8);
 }
 function hl(name, i, len) { return i < 0 ? esc(name) : esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + len)) + '</b>' + esc(name.slice(i + len)); }
 function showSugg() {
@@ -451,7 +484,7 @@ function showSugg() {
   opts = matches(v); act = opts.length ? 0 : -1;
   if (!n) return hideSugg();
   sugg.innerHTML = opts.length
-    ? opts.map((o, j) => { const k = cityCount.get(norm(o.c.name)) || 0; return `<li role="option" id="sg${j}" data-j="${j}" aria-selected="${j === act}"><span>${hl(o.c.name, o.i, n.length)}</span>${k ? `<small>${k} torneo${k === 1 ? '' : 's'}</small>` : ''}</li>`; }).join('')
+    ? opts.map((o, j) => { const k = o.c.count, sub = [k ? `${k} torneo${k === 1 ? '' : 's'}` : '', o.c.prov && norm(o.c.prov) !== norm(o.c.name) ? o.c.prov : ''].filter(Boolean).join(' · '); return `<li role="option" id="sg${j}" data-j="${j}" aria-selected="${j === act}"><span>${hl(o.c.name, o.i, n.length)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</li>`; }).join('')
     : '<li class="none" role="option" aria-disabled="true">No encuentro esa ciudad. Prueba con una ciudad cercana o marca tu posición en el mapa.</li>';
   sugg.hidden = false; where.setAttribute('aria-expanded', 'true');
   where.setAttribute('aria-activedescendant', act >= 0 ? 'sg' + act : '');
@@ -467,7 +500,7 @@ function moveAct(d) {
 function choose(j) {
   const o = opts[j]; if (!o) return;
   where.value = o.c.name; hideSugg(); where.blur();
-  setMe({ ...o.c });
+  setMe({ name: o.c.name, lat: o.c.lat, lon: o.c.lon });
 }
 where.addEventListener('input', showSugg);
 // En el móvil, sube el cuadro para que el teclado no tape las sugerencias
@@ -521,6 +554,7 @@ fetch('events.json').then(r => r.json()).then(data => {
   if (regions.includes(st.region)) $('region').value = st.region; else st.region = '';
   for (const e of events) if (!CITY.has(norm(e.city))) CITY.set(norm(e.city), { name: e.city, lat: e.lat, lon: e.lon });
   for (const e of events) if (e.d >= today()) cityCount.set(norm(e.city), (cityCount.get(norm(e.city)) || 0) + 1);
+  PLACES = null; placesNear = false;
   if (data.updated) $('updated').textContent = 'Datos actualizados el ' + parse(data.updated).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Fuente: pokedata.ovh, que recoge los torneos del localizador oficial de Play! Pokémon.';
   apply();
   askLocation();

@@ -4,6 +4,7 @@ Mapa interactivo con las League Cups y League Challenges de Pokémon TCG en Espa
 
 - `index.html`: la web (mapa, filtros, radio de búsqueda y lista de torneos).
 - `events.json`: los torneos. Fuente: pokedata.ovh, que recoge los datos del localizador oficial de Play! Pokémon.
+- `municipios.json`: los ~8.000 municipios de España con sus coordenadas, para el buscador de "Cerca de ti". Fuente: github.com/antonrodin/municipios.
 
 ## Publicar con GitHub Pages
 
