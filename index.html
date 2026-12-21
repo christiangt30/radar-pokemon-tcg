@@ -346,20 +346,19 @@ function card(e) {
   </article>`;
 }
 // La lista enseña solo los torneos de las tiendas que se ven en el mapa, de 10 en 10
-// La lista enseña la semana actual (lunes a domingo); el botón va sumando las semanas siguientes
-let weeks = 1, listed = [];
-const weekEnd = n => { const d = today(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7) + 7 * (n - 1) + 1); return d; };
+// La lista enseña la semana actual (lunes a domingo); el botón despliega de golpe todas las siguientes
+let all = false, listed = [];
+const weekEnd = () => { const d = today(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7) + 1); return d; };
 function drawList(more) {
   const bb = map.getBounds();
   listed = shown.filter(e => bb.contains([e.lat, e.lon]));
-  if (more) { const next = listed.find(e => e.d >= weekEnd(weeks)); while (next && next.d >= weekEnd(weeks)) weeks++; }
-  else weeks = 1;
-  const end = weekEnd(weeks), vis = listed.filter(e => e.d < end), left = listed.length - vis.length;
-  $('ltitle').textContent = weeks === 1 ? 'Torneos esta semana' : 'Torneos en el mapa';
+  if (more) all = true;
+  const end = weekEnd(), vis = all ? listed : listed.filter(e => e.d < end), left = listed.length - vis.length;
+  $('ltitle').textContent = !all ? 'Torneos esta semana' : 'Torneos en el mapa';
   const nc = vis.filter(e => e.type === 'cup').length, nh = vis.length - nc;
-  const when = weeks === 1 ? 'esta semana' : 'hasta el ' + new Date(end - 1).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+  const when = !all ? 'esta semana' : 'anunciados';
   $('count').textContent = vis.length ? `${vis.length} torneo${vis.length === 1 ? '' : 's'} ${when} en la zona del mapa: ${nc} Cup${nc === 1 ? '' : 's'} y ${nh} Challenge${nh === 1 ? '' : 's'}.` : '';
-  const btn = left > 0 ? `<button type="button" class="more" id="more">${weeks === 1 ? 'Ver torneos de las próximas semanas' : 'Ver más semanas'} (${left})</button>` : '';
+  const btn = left > 0 ? `<button type="button" class="more" id="more">Ver torneos de las próximas semanas (${left})</button>` : '';
   if (!vis.length) {
     $('list').innerHTML = `<div class="empty">${!events.length ? 'Todavía no hay torneos cargados.' : listed.length ? 'Esta semana no hay torneos en la zona del mapa.' : shown.length ? 'No hay torneos en la zona que se ve en el mapa. Aléjate o muévete para ver más.' : 'Ningún torneo con estos filtros. Prueba a ampliar las fechas o quitar la comunidad.'}</div>` + btn;
     return;
@@ -380,7 +379,7 @@ function drawSide() {
 $('types').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.type = b.dataset.t; apply(); } });
 $('region').addEventListener('change', e => { st.region = e.target.value; closePop(); apply(); fitRegion(); });
 $('range').addEventListener('change', e => { st.range = e.target.value; apply(); });
-$('reset').addEventListener('click', () => { Object.assign(st, { type: 'comp', region: '', range: '0', q: '', me: null, km: 50 }); $('where').value = ''; $('region').value = ''; $('range').value = '0'; closePop(); apply(); map.fitBounds(SPAIN); });
+$('reset').addEventListener('click', () => { all = false; Object.assign(st, { type: 'comp', region: '', range: '0', q: '', me: null, km: 50 }); $('where').value = ''; $('region').value = ''; $('range').value = '0'; closePop(); apply(); map.fitBounds(SPAIN); });
 // --- Cerca de ti ---
 // Al entrar se pide la ubicación al navegador. Donde esté bloqueada (como dentro de Claude), queda la ciudad o el mapa.
 function recenter() { st.km = st.km || 50; closePop(); apply(); fitMe(); }
