@@ -46,9 +46,6 @@ header p{margin:6px 0 0;max-width:60ch;color:#ffffff}
 .device{background:var(--card);border-radius:22px;padding:10px;box-shadow:0 10px 0 var(--red2)}
 #map{height:clamp(380px,62vh,640px);border-radius:14px;z-index:0;background:#e9eef1;font:14px/1.4 Inter,sans-serif}
 .mapbox{position:relative}
-.pickbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:6px 6px 6px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;box-shadow:0 6px 18px #0004}
-.pickbar[hidden]{display:none}
-.pickbar button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
 .legend{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;color:var(--ink);font-size:14px;padding:10px 6px 2px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
 .hint{color:var(--soft);font-size:13px;margin:4px 6px 2px}
@@ -60,7 +57,6 @@ header p{margin:6px 0 0;max-width:60ch;color:#ffffff}
 @keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .clu{display:grid;box-sizing:border-box;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--red);color:#fff;font:700 14px/1 Inter,sans-serif;border:3px solid #fff;box-shadow:0 0 0 5px #d24b5240,0 2px 6px #0005}
 .me{display:block;width:100%;height:100%;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e833,0 1px 4px #0006}
-.leaflet-container.picking{cursor:crosshair}
 .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 8px 26px #0005}
 .leaflet-popup-content{margin:12px 14px;min-width:220px;max-height:300px;overflow:auto;color:#16181c}
 .tp h4{margin:0 18px 2px 0;font:700 17px/1.2 "Chakra Petch",sans-serif}
@@ -96,7 +92,6 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{ou
 #sugg li small{flex:none;font-size:13px;color:var(--soft);text-align:right;max-width:45%}
 #sugg .none{cursor:default;color:var(--soft)}#sugg .none:hover{background:none}
 .whererow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
-.whererow button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 #kms button{min-height:40px;padding:0 12px;font-size:14px;background:var(--card)}
 #kms button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .meinfo{margin:0;font-size:14px;color:var(--soft)}.meinfo b{color:var(--ink)}
@@ -146,7 +141,6 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
     <div class="device">
       <div class="mapbox">
         <div id="map" role="region" aria-label="Mapa de España con las tiendas que tienen torneos"></div>
-        <div class="pickbar" id="pickbar" role="status" hidden><span>Toca el mapa en el punto donde estás</span><button type="button" id="pickoff">Cancelar</button></div>
       </div>
       <div class="legend"><span><i style="background:var(--cup)"></i>League Cup</span><span><i style="background:#14a99f"></i>League Challenge</span><span><i style="background:var(--red)"></i>Varias tiendas juntas</span><span><i style="background:#1a73e8"></i>Tú</span></div>
       <p class="hint" id="hint">Pulsa un punto para ver sus torneos. Los círculos rojos agrupan tiendas cercanas: púlsalos o acércate para separarlas. Los puntos con onda tienen torneo esta semana y los transparentes quedan fuera de tu radio.</p>
@@ -174,7 +168,7 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
       </div>
       <div class="near">
         <label for="where">Cerca de ti</label>
-        <div class="whererow"><div class="ac"><input id="where" type="search" placeholder="Escribe tu ciudad" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><ul id="sugg" role="listbox" aria-label="Ciudades" hidden></ul></div><button type="button" id="pick" aria-pressed="false">Marcar en el mapa</button></div>
+        <div class="whererow"><div class="ac"><input id="where" type="search" placeholder="Escribe tu ciudad" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><ul id="sugg" role="listbox" aria-label="Ciudades" hidden></ul></div><button type="button" id="pick">Marcar en el mapa</button></div>
         <div class="chips" role="group" aria-label="Radio de búsqueda" id="kms">
           <button type="button" data-km="0" aria-pressed="false">Sin límite</button>
           <button type="button" data-km="10" aria-pressed="false">10 km</button>
@@ -183,7 +177,7 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600}
           <button type="button" data-km="100" aria-pressed="false">100 km</button>
           <button type="button" data-km="250" aria-pressed="false">250 km</button>
         </div>
-        <p class="meinfo" id="meinfo">Elige tu ciudad o marca tu posición en el mapa para ver solo los torneos que tienes cerca.</p>
+        <p class="meinfo" id="meinfo">Escribe tu ciudad para ver solo los torneos que tienes cerca.</p>
       </div>
       <button type="button" class="reset" id="reset">Quitar filtros</button>
     </form>
@@ -248,7 +242,7 @@ const meLayer = L.layerGroup().addTo(map);
 const markers = new Map();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const st = { type: 'comp', region: '', range: '0', q: '', sel: null, me: null, km: 50, picking: false };
+const st = { type: 'comp', region: '', range: '0', q: '', sel: null, me: null, km: 50 };
 let events = [], shown = [], groups = [];
 
 const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
@@ -428,19 +422,25 @@ function drawMe() {
   const n = shown.length;
   $('meinfo').innerHTML = st.me
     ? `Desde <b>${esc(st.me.name)}</b>${st.km ? `, a menos de ${st.km} km` : ''}: ${n} torneo${n === 1 ? '' : 's'}. <button type="button" id="meclear">Quitar ubicación</button>`
-    : 'Elige tu ciudad o marca tu posición en el mapa para ver solo los torneos que tienes cerca.';
+    : 'Escribe tu ciudad para ver solo los torneos que tienes cerca.';
 }
 function setMe(p) {
   st.me = p; if (st.region) { st.region = ''; $('region').value = ''; }
   closePop(); apply(); fitMe();
 }
-function setPicking(on) {
-  st.picking = on; $('pick').setAttribute('aria-pressed', on); map.getContainer().classList.toggle('picking', on);
-  $('pickbar').hidden = !on;
-}
-$('pickoff').addEventListener('click', () => setPicking(false));
-addEventListener('keydown', e => { if (e.key === 'Escape' && st.picking) setPicking(false); });
-$('pick').addEventListener('click', () => { setPicking(!st.picking); if (st.picking) { closePop(); $('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } });
+// Marcar en el mapa: pone tu ubicación en la ciudad escrita y lleva el mapa hasta ella
+$('pick').addEventListener('click', () => {
+  const v = where.value.trim();
+  const goMap = () => $('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  if (!v) {
+    if (st.me) { recenter(); goMap(); }
+    else { $('meinfo').textContent = 'Escribe tu ciudad y pulsa «Marcar en el mapa».'; where.focus(); }
+    return;
+  }
+  const m = matches(v);
+  if (!m.length) { hideSugg(); $('meinfo').textContent = 'No encuentro esa ciudad. Prueba con otra cercana.'; return; }
+  choose(0, m); goMap();
+});
 // Desplegable de ciudades según escribes
 const where = $('where'), sugg = $('sugg');
 let opts = [], act = -1;
@@ -494,7 +494,7 @@ function showSugg() {
   if (!n) return hideSugg();
   sugg.innerHTML = opts.length
     ? opts.map((o, j) => { const k = o.c.count, sub = [k ? `${k} torneo${k === 1 ? '' : 's'}` : '', o.c.prov && norm(o.c.prov) !== norm(o.c.name) ? o.c.prov : ''].filter(Boolean).join(' · '); return `<li role="option" id="sg${j}" data-j="${j}" aria-selected="${j === act}"><span>${hl(o.c.name, o.i, n.length)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</li>`; }).join('')
-    : '<li class="none" role="option" aria-disabled="true">No encuentro esa ciudad. Prueba con una ciudad cercana o marca tu posición en el mapa.</li>';
+    : '<li class="none" role="option" aria-disabled="true">No encuentro esa ciudad. Prueba con otra cercana.</li>';
   sugg.hidden = false; where.setAttribute('aria-expanded', 'true');
   where.setAttribute('aria-activedescendant', act >= 0 ? 'sg' + act : '');
 }
@@ -506,8 +506,8 @@ function moveAct(d) {
   where.setAttribute('aria-activedescendant', 'sg' + act);
   $('sg' + act)?.scrollIntoView({ block: 'nearest' });
 }
-function choose(j) {
-  const o = opts[j]; if (!o) return;
+function choose(j, list = opts) {
+  const o = list[j]; if (!o) return;
   where.value = o.c.name; hideSugg(); where.blur();
   setMe({ name: o.c.name, lat: o.c.lat, lon: o.c.lon });
 }
@@ -544,10 +544,6 @@ map.on('moveend', () => {
     k = r > 250 * 1.6 ? 0 : STEPS.filter(x => x <= r * 1.15).pop() || 10;
   }
   if (k !== st.km) { st.km = k; apply(); }
-});
-map.on('click', e => {
-  if (!st.picking) return;
-  setPicking(false); setMe({ lat: e.latlng.lat, lon: e.latlng.lng, name: 'tu posición en el mapa' });
 });
 
 addEventListener('claude:export', e => e.detail.setRows('#list', listed.map(x => ({
