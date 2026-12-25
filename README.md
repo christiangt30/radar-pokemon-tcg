@@ -16,4 +16,4 @@ Desarrollado por Christian Gutiérrez.
 
 ## Actualización automática
 
-Cada lunes, la acción **Actualizar torneos** (`.github/workflows/actualizar-torneos.yml`) ejecuta `scripts/update_events.py`: descarga los Challenges y Cups de TCG de España desde pokedata.ovh, regenera `events.json` y, si hay cambios, los sube. Para lanzarla a mano: pestaña **Actions → Actualizar torneos → Run workflow**.
+Dos veces al día (hacia las 6:17 y las 18:17 en invierno, una hora más en verano, hora de Madrid), la acción **Actualizar torneos** (`.github/workflows/actualizar-torneos.yml`) ejecuta `scripts/update_events.py`: descarga los Challenges y Cups de TCG de España desde pokedata.ovh, regenera `events.json` y, si hay cambios, los sube. Para lanzarla a mano: pestaña **Actions → Actualizar torneos → Run workflow**.
