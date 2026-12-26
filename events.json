@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25T16:27",
+"updated": "2026-12-26T18:44",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -1667,6 +1667,20 @@
 "lon": -8.41691,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-003077/",
 "maps": "https://www.google.com/maps/search/?api=1&query=43.3624,-8.41691"
+},
+{
+"id": "5ef780b6-660d-4088-ba8d-0c70c17c7ce2",
+"name": "Vulca League Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-23T16:00",
+"store": "Vulca Comics",
+"city": "San Bartolome",
+"region": "Canarias",
+"lat": 28.9561,
+"lon": -13.5873,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008583/",
+"maps": "https://www.google.com/maps/search/?api=1&query=28.9561,-13.5873"
 },
 {
 "id": "a42c4b4a-f3e1-48a6-88a5-6da227ce7432",
