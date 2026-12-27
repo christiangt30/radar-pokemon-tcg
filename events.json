@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27T06:55",
+"updated": "2026-12-27T18:44",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -185,6 +185,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=43.1415,-2.07117"
 },
 {
+"id": "8278fe74-d76a-437b-acff-55945e9f075e",
+"name": "Challenge desembre",
+"type": "chal",
+"game": "tcg",
+"start": "2026-12-27T16:30",
+"store": "Dystopian Hobbies",
+"city": "Figueres",
+"region": "Cataluña",
+"lat": 42.2618,
+"lon": 2.96555,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-024390/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.2618,2.96555"
+},
+{
 "id": "8e1eb25f-2bbf-4c6e-8123-e4d614a499e5",
 "name": "League Challenge Desembre",
 "type": "chal",
@@ -239,6 +253,20 @@
 "lon": 2.43502,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-022111/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.5375,2.43502"
+},
+{
+"id": "52aab047-616b-4018-8837-fd0a216a8bd0",
+"name": "Challenge Diciembre Comic Revolution",
+"type": "chal",
+"game": "tcg",
+"start": "2026-12-28T16:30",
+"store": "Comic Revolution",
+"city": "Santa Cruz de Tenerife",
+"region": "Canarias",
+"lat": 28.4446,
+"lon": -16.3002,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-024370/",
+"maps": "https://www.google.com/maps/search/?api=1&query=28.4446,-16.3002"
 },
 {
 "id": "93350bf6-96f5-4c45-b515-ad207eb3e0f9",
