@@ -119,9 +119,10 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev a{color:#ff7b81}}
 .more{display:block;margin:20px auto 0;font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .empty{background:var(--card);border-radius:16px;padding:24px;text-align:center;color:var(--soft)}
-footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer{color:var(--soft);font-size:12px;border-top:1px solid var(--line)}
 footer p{margin:4px 0;max-width:80ch}
-footer .by{margin-top:14px;color:var(--ink);font-weight:600}
+footer .by{margin-top:14px;color:var(--ink);font-weight:600;font-size:14px}
+.more.less{background:none;color:var(--ink);border:1.5px solid var(--ink)}
 @media(prefers-reduced-motion:reduce){.pin.soon::after,.leaflet-bar a.loc.busy svg{animation:none;opacity:1}}
 </style>
 </head>
@@ -358,7 +359,9 @@ function drawList(more) {
   const nc = vis.filter(e => e.type === 'cup').length, nh = vis.length - nc;
   const when = !all ? 'esta semana' : 'anunciados';
   $('count').textContent = vis.length ? `${vis.length} torneo${vis.length === 1 ? '' : 's'} ${when} en la zona del mapa: ${nc} Cup${nc === 1 ? '' : 's'} y ${nh} Challenge${nh === 1 ? '' : 's'}.` : '';
-  const btn = left > 0 ? `<button type="button" class="more" id="more">Ver torneos de las próximas semanas (${left})</button>` : '';
+  const later = listed.filter(e => e.d >= end).length;
+  const btn = left > 0 ? `<button type="button" class="more" id="more">Ver torneos de las próximas semanas (${left})</button>`
+    : all && later ? '<button type="button" class="more less" id="less">Ver solo esta semana</button>' : '';
   if (!vis.length) {
     $('list').innerHTML = `<div class="empty">${!events.length ? 'Todavía no hay torneos cargados.' : listed.length ? 'Esta semana no hay torneos en la zona del mapa.' : shown.length ? 'No hay torneos en la zona que se ve en el mapa. Aléjate o muévete para ver más.' : 'Ningún torneo con estos filtros. Prueba a ampliar las fechas o quitar la comunidad.'}</div>` + btn;
     return;
@@ -531,7 +534,8 @@ $('kms').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('meinfo').addEventListener('click', e => { if (e.target.id === 'meclear') { st.me = null; $('where').value = ''; apply(); map.fitBounds(SPAIN); } });
 $('region').addEventListener('change', () => { if (st.me) { st.me = null; $('where').value = ''; apply(); } });
 
-$('list').addEventListener('click', e => { if (e.target.id === 'more') return drawList(true); const b = e.target.closest('button[data-k]'); if (b) showOnMap(b.dataset.k); });
+$('list').addEventListener('click', e => { if (e.target.id === 'more') return drawList(true);
+  if (e.target.id === 'less') { all = false; drawList(); return $('ltitle').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } const b = e.target.closest('button[data-k]'); if (b) showOnMap(b.dataset.k); });
 // El radio sigue al zoom: al alejarte crece (10, 25, 50, 100, 250 km y luego toda España); al acercarte se reduce.
 const STEPS = [10, 25, 50, 100, 250];
 let auto = false; // true mientras el propio radar mueve el mapa
