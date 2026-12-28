@@ -119,6 +119,7 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .tag.cup{background:var(--cup);color:#3b2c00}.tag.chal{background:#c9f7ef;color:#0b4c48}
 .ev h4{margin:2px 0 0;font-size:17px;line-height:1.3}
 .ev p{margin:0;color:var(--soft);font-size:15px}
+.ev p.meta{display:flex;white-space:nowrap;min-width:0}@media(max-width:400px){.ev p.meta{font-size:14px}}.ev p.meta .loc{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .links{display:flex;gap:18px;flex-wrap:wrap}
 .ev a{font-weight:600;font-size:15px;margin-top:4px;color:var(--redInk)}
 :root[data-theme=dark] .ev a{color:#ff7b81}
@@ -347,11 +348,14 @@ function showOnMap(k) {
 }
 
 
+// Nombre corto de la comunidad para que la línea de hora, lugar y distancia quepa en una línea
+const SHORT = { 'Comunidad de Madrid': 'Madrid', 'Comunidad Valenciana': 'C. Valenciana', 'Región de Murcia': 'Murcia', 'Islas Baleares': 'Baleares', 'Castilla-La Mancha': 'C.-La Mancha', 'Castilla y León': 'C. y León' };
+const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r; };
 function card(e) {
   return `<article class="ev ${e.type}">
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
-    <p>${hasTime(e.d) ? esc(fTime(e.d)) + ' · ' : ''}${esc(e.city)}, ${esc(e.region)}${e.dist != null ? ` · <span class="dist">a ${fKm(e.dist)}</span>` : ''}</p>
+    <p class="meta">${hasTime(e.d) ? `<span>${esc(fTime(e.d))}&nbsp;·&nbsp;</span>` : ''}<span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span>${e.dist != null ? `<span>&nbsp;·&nbsp;<span class="dist">a ${fKm(e.dist)}</span></span>` : ''}</p>
     <p>${esc(e.name)}</p>
     <div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
   </article>`;
