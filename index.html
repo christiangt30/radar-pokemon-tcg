@@ -110,7 +110,7 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .day{margin-top:22px}
 .day h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--line);margin-bottom:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.ev{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent;display:grid;gap:4px}
+.ev{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent;display:grid;gap:4px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .ev button{font:600 15px Inter,sans-serif;background:none;border:0;padding:0;color:var(--redInk);cursor:pointer;margin-top:4px;text-decoration:underline}
 :root[data-theme=dark] .ev button{color:#ff7b81}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev button{color:#ff7b81}}
@@ -119,7 +119,7 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .tag.cup{background:var(--cup);color:#3b2c00}.tag.chal{background:#c9f7ef;color:#0b4c48}
 .ev h4{margin:2px 0 0;font-size:17px;line-height:1.3}
 .ev p{margin:0;color:var(--soft);font-size:15px}
-.ev p.meta{display:flex;white-space:nowrap;min-width:0}@media(max-width:400px){.ev p.meta{font-size:14px}}.ev p.meta .loc{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ev p.meta{display:flex;white-space:nowrap;min-width:0}.ev p.tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:400px){.ev p.meta,.ev p.tname{font-size:14px}}.ev p.meta .loc{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .links{display:flex;gap:18px;flex-wrap:wrap}
 .ev a{font-weight:600;font-size:15px;margin-top:4px;color:var(--redInk)}
 :root[data-theme=dark] .ev a{color:#ff7b81}
@@ -356,7 +356,7 @@ function card(e) {
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
     <p class="meta">${hasTime(e.d) ? `<span>${esc(fTime(e.d))}&nbsp;·&nbsp;</span>` : ''}<span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span>${e.dist != null ? `<span>&nbsp;·&nbsp;<span class="dist">a ${fKm(e.dist)}</span></span>` : ''}</p>
-    <p>${esc(e.name)}</p>
+    <p class="tname" title="${esc(e.name)}">${esc(e.name)}</p>
     <div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
   </article>`;
 }
