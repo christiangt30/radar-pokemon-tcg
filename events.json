@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28T07:12",
+"updated": "2026-12-28T18:56",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -185,20 +185,6 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=40.4731,-3.64282"
 },
 {
-"id": "39c64bb5-ec40-4f63-b3b1-7141466c3105",
-"name": "UNIVERSE TCG - TCG League Challenge January",
-"type": "chal",
-"game": "tcg",
-"start": "2027-01-02T10:30",
-"store": "Universe TCG",
-"city": "Mollet del Valles",
-"region": "Cataluña",
-"lat": 41.5395,
-"lon": 2.21468,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-009001/",
-"maps": "https://www.google.com/maps/search/?api=1&query=41.5395,2.21468"
-},
-{
 "id": "80e107e1-80a0-41d0-81b5-9c4f57e2665d",
 "name": "Challenge Alpaca Pokémon TCG",
 "type": "chal",
@@ -295,6 +281,20 @@
 "lon": -2.94372,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-005660/",
 "maps": "https://www.google.com/maps/search/?api=1&query=43.2621,-2.94372"
+},
+{
+"id": "39c64bb5-ec40-4f63-b3b1-7141466c3105",
+"name": "UNIVERSE TCG - TCG League Challenge January",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-03T17:30",
+"store": "Universe TCG",
+"city": "Mollet del Valles",
+"region": "Cataluña",
+"lat": 41.5395,
+"lon": 2.21468,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-009001/",
+"maps": "https://www.google.com/maps/search/?api=1&query=41.5395,2.21468"
 },
 {
 "id": "ae441613-fa54-4683-add8-784cc60bc9f1",
@@ -675,6 +675,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.6479,-4.72759"
 },
 {
+"id": "68a693ca-e24f-4cfe-850d-5a0a666dce56",
+"name": "Desafío Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-16T10:00",
+"store": "Friki Bunker",
+"city": "Valencia",
+"region": "Comunidad Valenciana",
+"lat": 39.4887,
+"lon": -0.36055,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-009104/",
+"maps": "https://www.google.com/maps/search/?api=1&query=39.4887,-0.360552"
+},
+{
 "id": "add900b4-d304-4928-b6b0-adfa22470722",
 "name": "League Cup Gladius Games - Enero 2027",
 "type": "cup",
@@ -759,20 +773,6 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.4185,2.00001"
 },
 {
-"id": "1d339607-2004-40b7-907a-0a6248602a53",
-"name": "challenge Enero 2027 TCG",
-"type": "chal",
-"game": "tcg",
-"start": "2027-01-16T10:30",
-"store": "Cañón Cosmo Store",
-"city": "Santa Cruz de Tenerife",
-"region": "Canarias",
-"lat": 28.4668,
-"lon": -16.2612,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002194/",
-"maps": "https://www.google.com/maps/search/?api=1&query=28.4668,-16.2612"
-},
-{
 "id": "21ed777a-0ac0-44a2-9a7f-98bf3263be3a",
 "name": "Chikaku Cup Enero",
 "type": "cup",
@@ -841,6 +841,20 @@
 "lon": -8.76483,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-006797/",
 "maps": "https://www.google.com/maps/search/?api=1&query=42.5912,-8.76483"
+},
+{
+"id": "c3510c0a-8374-4f77-a6e2-08da8c0b65ab",
+"name": "Desafío Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-16T11:00",
+"store": "Shinigami Comics",
+"city": "Ponferrada",
+"region": "Castilla y León",
+"lat": 42.5462,
+"lon": -6.58975,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-009108/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.5462,-6.58975"
 },
 {
 "id": "4b2df6f7-a8d7-4574-aafb-b7305101e34d",
@@ -1009,6 +1023,20 @@
 "lon": -3.84824,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008845/",
 "maps": "https://www.google.com/maps/search/?api=1&query=40.34,-3.84824"
+},
+{
+"id": "1d339607-2004-40b7-907a-0a6248602a53",
+"name": "challenge Enero 2027 TCG",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-17T10:30",
+"store": "Cañón Cosmo Store",
+"city": "Santa Cruz de Tenerife",
+"region": "Canarias",
+"lat": 28.4668,
+"lon": -16.2612,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002194/",
+"maps": "https://www.google.com/maps/search/?api=1&query=28.4668,-16.2612"
 },
 {
 "id": "ecaa4d94-e8a0-494c-8a53-ff754681a5bf",
@@ -1571,6 +1599,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=43.2839,-2.96649"
 },
 {
+"id": "bf085132-b62c-40b3-9874-a142262a0dad",
+"name": "Copa serie 2",
+"type": "cup",
+"game": "tcg",
+"start": "2027-01-30T16:00",
+"store": "Casa Cima",
+"city": "Ponferrada",
+"region": "Castilla y León",
+"lat": 42.546,
+"lon": -6.60821,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-005704/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.546,-6.60821"
+},
+{
 "id": "5b069b27-81c1-4649-a04f-a49b788fb3dc",
 "name": "LEAGUE CHALLENGE ENERO",
 "type": "chal",
@@ -2003,6 +2045,20 @@
 "lon": -8.76483,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-004948/",
 "maps": "https://www.google.com/maps/search/?api=1&query=42.5912,-8.76483"
+},
+{
+"id": "d84debe0-a7cc-401b-9471-a90920e08722",
+"name": "Desafío Febrero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-02-13T11:00",
+"store": "Shinigami Comics",
+"city": "Ponferrada",
+"region": "Castilla y León",
+"lat": 42.5462,
+"lon": -6.58975,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-005703/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.5462,-6.58975"
 },
 {
 "id": "34a878c7-3f50-4053-900a-bb06edcac9ea",
