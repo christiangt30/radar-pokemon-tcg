@@ -1,49 +1,7 @@
 {
-"updated": "2026-12-28T18:56",
+"updated": "2026-12-29T07:38",
 "source": "pokedata.ovh",
 "events": [
-{
-"id": "246eae52-a281-4055-b686-fa1921054d25",
-"name": "UNIVERSE TCG - BARBERÀ - TCG League Challenge December",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-28T10:30",
-"store": "Universe TCG - Barberà del Vallès",
-"city": "Barbera del Valles",
-"region": "Cataluña",
-"lat": 41.5222,
-"lon": 2.1182,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-019499/",
-"maps": "https://www.google.com/maps/search/?api=1&query=41.5222,2.1182"
-},
-{
-"id": "52aab047-616b-4018-8837-fd0a216a8bd0",
-"name": "Challenge Diciembre Comic Revolution",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-28T16:30",
-"store": "Comic Revolution",
-"city": "Santa Cruz de Tenerife",
-"region": "Canarias",
-"lat": 28.4446,
-"lon": -16.3002,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-024370/",
-"maps": "https://www.google.com/maps/search/?api=1&query=28.4446,-16.3002"
-},
-{
-"id": "93350bf6-96f5-4c45-b515-ad207eb3e0f9",
-"name": "Mythic L. Challenge December",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-28T17:30",
-"store": "Mythic, Your Shop",
-"city": "Calella",
-"region": "Cataluña",
-"lat": 41.6154,
-"lon": 2.66186,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-006641/",
-"maps": "https://www.google.com/maps/search/?api=1&query=41.6154,2.66186"
-},
 {
 "id": "599a3ad3-e6cc-41b8-9660-ea9c8d9b4aca",
 "name": "LEAGUE CHALLENGE DICIEMBRE HAMELIN GAMES",
