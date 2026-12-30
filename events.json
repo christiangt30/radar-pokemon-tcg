@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30T07:03",
+"updated": "2026-12-30T18:54",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -995,6 +995,20 @@
 "lon": -3.84824,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008845/",
 "maps": "https://www.google.com/maps/search/?api=1&query=40.34,-3.84824"
+},
+{
+"id": "ce7c56ef-3012-4231-8120-9d67008db4a9",
+"name": "League Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-17T10:00",
+"store": "Tienda Geeklogia",
+"city": "Valencia",
+"region": "Comunidad Valenciana",
+"lat": 39.4862,
+"lon": -0.37769,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-012176/",
+"maps": "https://www.google.com/maps/search/?api=1&query=39.4862,-0.377687"
 },
 {
 "id": "1d339607-2004-40b7-907a-0a6248602a53",
@@ -2061,20 +2075,6 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=36.6863,-4.47113"
 },
 {
-"id": "ed2e507d-3a5c-4bea-b36e-18db7d03c29d",
-"name": "Desafío de liga Pokémon",
-"type": "chal",
-"game": "tcg",
-"start": "2027-02-14T10:00",
-"store": "Distrito Zero Tolosa",
-"city": "Tolosa",
-"region": "País Vasco",
-"lat": 43.1415,
-"lon": -2.07117,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002086/",
-"maps": "https://www.google.com/maps/search/?api=1&query=43.1415,-2.07117"
-},
-{
 "id": "4f0d9b16-8a44-43a9-8496-76b2a7e9f6be",
 "name": "Mythic L. Challenge February",
 "type": "chal",
@@ -2255,6 +2255,20 @@
 "lon": 2.66088,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-004227/",
 "maps": "https://www.google.com/maps/search/?api=1&query=39.5785,2.66088"
+},
+{
+"id": "ed2e507d-3a5c-4bea-b36e-18db7d03c29d",
+"name": "Desafío de liga Pokémon",
+"type": "chal",
+"game": "tcg",
+"start": "2027-02-21T10:00",
+"store": "Distrito Zero Tolosa",
+"city": "Tolosa",
+"region": "País Vasco",
+"lat": 43.1415,
+"lon": -2.07117,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002086/",
+"maps": "https://www.google.com/maps/search/?api=1&query=43.1415,-2.07117"
 },
 {
 "id": "7161ae2c-e0a4-4d9a-8a6b-28e17e179f97",
