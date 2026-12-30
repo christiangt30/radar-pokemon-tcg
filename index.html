@@ -52,6 +52,7 @@ header p{margin:6px auto 0;max-width:60ch;color:#ffffff}
 .pin{display:grid;box-sizing:border-box;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0006;font:700 12px/1 Inter,sans-serif;color:#16181c;position:relative}
 .pin.far{opacity:.45;transform:scale(.8)}
 .pin.cup{background:var(--cup)}.pin.chal{background:#14a99f;color:#fff}
+.pin.both{background:linear-gradient(90deg,var(--cup) 50%,#14a99f 50%);color:#16181c;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .pin.soon::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid currentColor;opacity:0;animation:ring 1.8s ease-out infinite}
 .pin.cup.soon::after{border-color:#d9a400}.pin.chal.soon::after{border-color:#14a99f}
 @keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}
@@ -150,7 +151,7 @@ footer .by{margin-top:14px;color:var(--ink);font-weight:600;font-size:14px}
       <div class="mapbox">
         <div id="map" role="region" aria-label="Mapa de España con las tiendas que tienen torneos"></div>
       </div>
-      <div class="legend"><span><i style="background:var(--cup)"></i>League Cup</span><span><i style="background:#14a99f"></i>League Challenge</span><span><i style="background:var(--red)"></i>Varias tiendas juntas</span><span><i style="background:#1a73e8"></i>Tú</span></div>
+      <div class="legend"><span><i style="background:var(--cup)"></i>League Cup</span><span><i style="background:#14a99f"></i>League Challenge</span><span><i style="background:linear-gradient(90deg,var(--cup) 50%,#14a99f 50%)"></i>Cup y Challenge</span><span><i style="background:var(--red)"></i>Varias tiendas juntas</span><span><i style="background:#1a73e8"></i>Tú</span></div>
       <p class="hint" id="hint">Pulsa un punto para ver sus torneos. Los círculos rojos agrupan tiendas cercanas: púlsalos o acércate para separarlas. Los puntos con onda tienen torneo esta semana y los transparentes quedan fuera de tu radio.</p>
     </div>
 
@@ -293,7 +294,7 @@ function apply() {
   const inR = e => !st.me || !st.km || e.dist <= st.km;
   const m = new Map();
   for (const e of shown) { const k = gkey(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
-  groups = [...m.entries()].map(([k, evs]) => ({ k, evs, e: evs[0], cup: evs.some(x => x.type === 'cup'), far: !inR(evs[0]) }));
+  groups = [...m.entries()].map(([k, evs]) => ({ k, evs, e: evs[0], cup: evs.some(x => x.type === 'cup'), chal: evs.some(x => x.type === 'chal'), far: !inR(evs[0]) }));
   shown = shown.filter(inR);
   if (st.sel && !m.has(st.sel)) closePop();
   drawDots(); drawList(); drawSide(); drawMe();
@@ -310,13 +311,13 @@ function popHtml(g) {
 const gByK = new Map();
 function pinIcon(g, soonT) {
   const n = g.evs.length, size = g.cup ? 30 : 24, soon = g.evs.some(x => x.d.getTime() < soonT);
-  return L.divIcon({ className: '', iconSize: [size, size], html: `<span class="pin ${g.cup ? 'cup' : 'chal'}${soon && !g.far ? ' soon' : ''}${g.far ? ' far' : ''}">${n > 1 ? n : ''}</span>` });
+  return L.divIcon({ className: '', iconSize: [size, size], html: `<span class="pin ${g.cup ? 'cup' : 'chal'}${g.cup && g.chal ? ' both' : ''}${soon && !g.far ? ' soon' : ''}${g.far ? ' far' : ''}">${n > 1 ? n : ''}</span>` });
 }
 function drawDots() {
   const soonT = today().getTime() + 7 * 864e5;
   const old = new Map(gByK); gByK.clear();
   for (const g of groups) gByK.set(g.k, g);
-  const same = old.size === groups.length && groups.every(g => markers.has(g.k) && old.get(g.k).evs.length === g.evs.length && old.get(g.k).cup === g.cup);
+  const same = old.size === groups.length && groups.every(g => markers.has(g.k) && old.get(g.k).evs.length === g.evs.length && old.get(g.k).cup === g.cup && old.get(g.k).chal === g.chal);
   if (same) {
     // Solo ha cambiado el radio: se actualiza el aspecto sin rehacer los puntos (la burbuja abierta sigue abierta)
     for (const g of groups) if (old.get(g.k).far !== g.far || old.get(g.k).evs[0] !== g.evs[0]) {
