@@ -1,35 +1,7 @@
 {
-"updated": "2026-12-29T07:38",
+"updated": "2026-12-30T07:03",
 "source": "pokedata.ovh",
 "events": [
-{
-"id": "599a3ad3-e6cc-41b8-9660-ea9c8d9b4aca",
-"name": "LEAGUE CHALLENGE DICIEMBRE HAMELIN GAMES",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-29T17:30",
-"store": "Hamelin Games",
-"city": "Mataro",
-"region": "Cataluña",
-"lat": 41.5534,
-"lon": 2.44131,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-020204/",
-"maps": "https://www.google.com/maps/search/?api=1&query=41.5534,2.44131"
-},
-{
-"id": "422a9d60-7c4a-486d-b342-842c495be686",
-"name": "LORCANOS - TCG League Challenge December",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-29T17:30",
-"store": "Lorcanos",
-"city": "Badalona",
-"region": "Cataluña",
-"lat": 41.4487,
-"lon": 2.24548,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-023439/",
-"maps": "https://www.google.com/maps/search/?api=1&query=41.4487,2.24548"
-},
 {
 "id": "f2b93c6f-4e63-4c99-a614-163fa9b3859b",
 "name": "MR TCG League Challenge December",
@@ -255,6 +227,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.5395,2.21468"
 },
 {
+"id": "46aad4e4-3a0a-4d7f-844e-87d2a16ceaa4",
+"name": "Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-04T18:10",
+"store": "Saruman Games",
+"city": "Albacete",
+"region": "Castilla-La Mancha",
+"lat": 38.9885,
+"lon": -1.85993,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-011397/",
+"maps": "https://www.google.com/maps/search/?api=1&query=38.9885,-1.85993"
+},
+{
 "id": "ae441613-fa54-4683-add8-784cc60bc9f1",
 "name": "League Challenge Enero - SHARK GAMES CENTER",
 "type": "chal",
@@ -309,6 +295,20 @@
 "lon": -3.69933,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-007393/",
 "maps": "https://www.google.com/maps/search/?api=1&query=42.3366,-3.69933"
+},
+{
+"id": "c5aeb63a-5264-443b-974e-a7664f90c78b",
+"name": "Cup sani",
+"type": "cup",
+"game": "tcg",
+"start": "2027-01-09T10:30",
+"store": "Distrito Zero Bilbao",
+"city": "Bilbao",
+"region": "País Vasco",
+"lat": 43.2839,
+"lon": -2.96649,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-005661/",
+"maps": "https://www.google.com/maps/search/?api=1&query=43.2839,-2.96649"
 },
 {
 "id": "3cd5e75e-29a3-4416-9712-4dcad4e4646b",
@@ -759,6 +759,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=43.4823,-8.23907"
 },
 {
+"id": "c324dcac-8157-43c0-8d0e-1055bac8281d",
+"name": "Challenge Pokémon TCG",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-16T10:30",
+"store": "Only-Cards",
+"city": "Vigo",
+"region": "Galicia",
+"lat": 42.2308,
+"lon": -8.70979,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-010081/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.2308,-8.70979"
+},
+{
 "id": "f22ab2fe-fd0e-4f5b-a4a3-5922397a7958",
 "name": "Challenge Sani ENERO",
 "type": "chal",
@@ -1095,20 +1109,6 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.5516,2.43981"
 },
 {
-"id": "ce1f136e-22e3-4671-bde6-73bd785f78b0",
-"name": "TCG League Cup Season 2",
-"type": "cup",
-"game": "tcg",
-"start": "2027-01-22T17:00",
-"store": "Mano del Friki",
-"city": "Barakaldo",
-"region": "País Vasco",
-"lat": 43.2967,
-"lon": -2.98724,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-005263/",
-"maps": "https://www.google.com/maps/search/?api=1&query=43.2967,-2.98724"
-},
-{
 "id": "22734ae3-f42a-4104-9d39-6065e5027666",
 "name": "Challenge 22 Enero Latveria",
 "type": "chal",
@@ -1219,20 +1219,6 @@
 "lon": -3.92567,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002568/",
 "maps": "https://www.google.com/maps/search/?api=1&query=38.9845,-3.92567"
-},
-{
-"id": "a1ecf502-0606-4776-a49c-d1eeb0e56e91",
-"name": "Copa de Liga",
-"type": "cup",
-"game": "tcg",
-"start": "2027-01-23T10:30",
-"store": "Metrópolis Cómics Coruña",
-"city": "A Coruna",
-"region": "Galicia",
-"lat": 43.3558,
-"lon": -8.39972,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-003776/",
-"maps": "https://www.google.com/maps/search/?api=1&query=43.3558,-8.39972"
 },
 {
 "id": "0993ad4f-6cda-4689-827a-808f3ddfa510",
@@ -1487,6 +1473,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=39.5027,-0.420342"
 },
 {
+"id": "ce1f136e-22e3-4671-bde6-73bd785f78b0",
+"name": "TCG League Cup Season 2",
+"type": "cup",
+"game": "tcg",
+"start": "2027-01-24T17:00",
+"store": "Mano del Friki",
+"city": "Barakaldo",
+"region": "País Vasco",
+"lat": 43.2967,
+"lon": -2.98724,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-005263/",
+"maps": "https://www.google.com/maps/search/?api=1&query=43.2967,-2.98724"
+},
+{
 "id": "a310b5dd-d21e-4358-a40b-4ec31caa07e9",
 "name": "League Challenge January",
 "type": "chal",
@@ -1529,6 +1529,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=36.1141,-5.45197"
 },
 {
+"id": "7004792f-1e33-42e5-8aac-0efcfe29a17e",
+"name": "G3 Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-30T10:00",
+"store": "G3Skedio",
+"city": "Cordoba",
+"region": "Andalucía",
+"lat": 37.8914,
+"lon": -4.78703,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-010682/",
+"maps": "https://www.google.com/maps/search/?api=1&query=37.8914,-4.78703"
+},
+{
 "id": "43b75d02-48cb-4770-b216-6da940401cc8",
 "name": "League Challenge Enero Júpiter Badajoz",
 "type": "chal",
@@ -1541,20 +1555,6 @@
 "lon": -6.98046,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002799/",
 "maps": "https://www.google.com/maps/search/?api=1&query=38.8678,-6.98046"
-},
-{
-"id": "c5aeb63a-5264-443b-974e-a7664f90c78b",
-"name": "Cup sani",
-"type": "cup",
-"game": "tcg",
-"start": "2027-01-30T10:30",
-"store": "Distrito Zero Bilbao",
-"city": "Bilbao",
-"region": "País Vasco",
-"lat": 43.2839,
-"lon": -2.96649,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-005661/",
-"maps": "https://www.google.com/maps/search/?api=1&query=43.2839,-2.96649"
 },
 {
 "id": "bf085132-b62c-40b3-9874-a142262a0dad",
@@ -2103,6 +2103,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.3417,2.04305"
 },
 {
+"id": "aaf01027-f058-454f-aeb0-74f9349e26ee",
+"name": "G3 Challenge Febrero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-02-20T10:00",
+"store": "G3Skedio",
+"city": "Cordoba",
+"region": "Andalucía",
+"lat": 37.8914,
+"lon": -4.78703,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-005804/",
+"maps": "https://www.google.com/maps/search/?api=1&query=37.8914,-4.78703"
+},
+{
 "id": "f022645f-6ab3-41a2-a5e8-0f59a1ea1066",
 "name": "Sabado Challenge Febrero",
 "type": "chal",
@@ -2185,6 +2199,20 @@
 "lon": -3.92567,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002190/",
 "maps": "https://www.google.com/maps/search/?api=1&query=38.9845,-3.92567"
+},
+{
+"id": "a1ecf502-0606-4776-a49c-d1eeb0e56e91",
+"name": "Copa de Liga",
+"type": "cup",
+"game": "tcg",
+"start": "2027-02-20T10:30",
+"store": "Metrópolis Cómics Coruña",
+"city": "A Coruna",
+"region": "Galicia",
+"lat": 43.3558,
+"lon": -8.39972,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-003776/",
+"maps": "https://www.google.com/maps/search/?api=1&query=43.3558,-8.39972"
 },
 {
 "id": "aa0b3e0b-e08c-44d2-8054-30eed2384a38",
@@ -2549,6 +2577,20 @@
 "lon": -4.75858,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-005332/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.6357,-4.75858"
+},
+{
+"id": "989e13ec-8834-4c58-8788-b794d0d8ed39",
+"name": "(TCG) League Cup Q2 Ciénaga",
+"type": "cup",
+"game": "tcg",
+"start": "2027-02-28T11:00",
+"store": "La Ciénaga Hobby Shop",
+"city": "Malaga",
+"region": "Andalucía",
+"lat": 36.7072,
+"lon": -4.43388,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-005795/",
+"maps": "https://www.google.com/maps/search/?api=1&query=36.7072,-4.43388"
 },
 {
 "id": "5a11fdcf-b078-4bb7-9513-97a673b747f3",
