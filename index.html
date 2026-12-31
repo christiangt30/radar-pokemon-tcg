@@ -657,9 +657,12 @@ const storeName = s => { const n = norm(s).trim(); return STORE_NAME[n] || STORE
 
 // --- Carga de datos ---
 $('range').value = st.range;
-fetch('tiendas.json').then(r => r.json()).then(d => { SHOPS = Object.fromEntries(Object.entries(d.tiendas || {}).map(([k, v]) => [norm(k).trim(), v])); if (events.length) drawList(all); }).catch(() => {});
+// «horas» en tiendas.json corrige la hora de un torneo (por fecha) cuando la fuente la trae mal
+const fixHours = () => { for (const e of events) { const day = String(e.start).slice(0, 10), h = (shopOf(e).horas || {})[day]; if (/^\d\d:\d\d$/.test(h || '')) { e.start = day + 'T' + h; e.d = parse(e.start); } } };
+fetch('tiendas.json').then(r => r.json()).then(d => { SHOPS = Object.fromEntries(Object.entries(d.tiendas || {}).map(([k, v]) => [norm(k).trim(), v])); if (events.length) { fixHours(); drawList(all); } }).catch(() => {});
 fetch('events.json').then(r => r.json()).then(data => {
   events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, store: storeName(e.store), id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
+  fixHours();
   const regions = [...new Set(events.map(e => e.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('region').insertAdjacentHTML('beforeend', regions.map(r => `<option>${esc(r)}</option>`).join(''));
   if (regions.includes(st.region)) $('region').value = st.region; else st.region = '';

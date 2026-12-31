@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa». «distrito» (opcional) se muestra delante de la ciudad, por ejemplo «Chamberí, Madrid». «inscripciones» (opcional) da un enlace de inscripción para cada torneo, por fecha (AAAA-MM-DD); tiene prioridad sobre «registro».",
+  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa». «distrito» (opcional) se muestra delante de la ciudad, por ejemplo «Chamberí, Madrid». «inscripciones» (opcional) da un enlace de inscripción para cada torneo, por fecha (AAAA-MM-DD); tiene prioridad sobre «registro». «horas» (opcional) corrige la hora de un torneo por fecha (HH:MM) si la fuente la trae mal.",
   "tiendas": {
     "Alcalá Cómics": {
       "whatsapp": "https://chat.whatsapp.com/ElzjemYMVcg49mDl1lIrxU",
@@ -282,7 +282,13 @@
     "Metropolis Center": {
       "distrito": "Chamberí",
       "whatsapp": "https://chat.whatsapp.com/Bsb6X9O8ewo0lm2rCKQek2",
-      "registro": ""
+      "registro": "",
+      "inscripciones": {
+        "2027-01-14": "https://metropolis-center.com/es/events/1282-"
+      },
+      "horas": {
+        "2027-01-14": "17:30"
+      }
     },
     "Metrópolis Cómics Coruña": {
       "whatsapp": "",
