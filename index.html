@@ -114,9 +114,9 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .day h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--line);margin-bottom:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .ev.haslogo{position:relative;overflow:hidden;isolation:isolate}
-.ev.haslogo::before{content:"";position:absolute;z-index:-1;top:12px;right:14px;bottom:46px;width:40%;max-width:180px;background:var(--logo) right center/contain no-repeat;opacity:.3;filter:blur(1px);pointer-events:none}
-:root[data-theme=dark] .ev.haslogo::before{background-image:var(--logo-d)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev.haslogo::before{background-image:var(--logo-d)}}
+.ev .lg{position:absolute;z-index:-1;background:var(--logo) center/contain no-repeat;opacity:.3;filter:blur(1px);pointer-events:none;display:none}
+:root[data-theme=dark] .ev .lg{background-image:var(--logo-d)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev .lg{background-image:var(--logo-d)}}
 .ev{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent;display:grid;gap:3px;line-height:1.45;min-width:0;grid-template-columns:minmax(0,1fr)}
 .ev button{font:600 14px/1.45 Inter,sans-serif;background:none;border:0;padding:0;color:var(--redInk);cursor:pointer;text-decoration:underline}
 :root[data-theme=dark] .ev button{color:#ff7b81}
@@ -363,14 +363,46 @@ const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || n
 const KINGDOM = ['kingdom-wargames.webp', 'kingdom-wargames-dark.webp'];
 const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM, 'el turno extra': ['el-turno-extra.webp', 'el-turno-extra-dark.webp'] };
 const logoOf = e => { const v = LOGOS[norm(e.store).trim()]; return v && (Array.isArray(v) ? v : [v, v]); };
+// Coloca cada logo en el hueco libre a la derecha del texto, sin pisar ninguna línea ni los enlaces.
+// Prueba cada tramo seguido de líneas (etiqueta, tienda, hora y lugar, nombre) y se queda con el que deja el logo más grande.
+const RATIO = new Map();
+function logoRatio(f) {
+  if (RATIO.has(f)) return RATIO.get(f);
+  RATIO.set(f, 2);
+  const im = new Image(); im.onload = () => { RATIO.set(f, im.naturalWidth / im.naturalHeight); placeLogos(); }; im.src = 'logos/' + f;
+  return 2;
+}
+function placeLogos() {
+  document.querySelectorAll('#list .ev.haslogo').forEach(c => {
+    const lg = c.querySelector('.lg'); if (!lg) return;
+    const cr = c.getBoundingClientRect(); if (!cr.width) return;
+    const right = cr.right - 18, gap = 14, ratio = logoRatio(c.dataset.logo);
+    const rows = [...c.children].filter(x => x !== lg && !x.classList.contains('links')).map(x => {
+      const r = document.createRange(); r.selectNodeContents(x); const t = r.getBoundingClientRect(), b = x.getBoundingClientRect();
+      return { end: t.width ? t.right : b.left, top: b.top, bottom: b.bottom };
+    });
+    let best = null;
+    for (let i = 0; i < rows.length; i++) for (let j = i; j < rows.length; j++) {
+      const span = rows.slice(i, j + 1), x = Math.max(...span.map(r => r.end)) + gap;
+      const w = right - x, h = rows[j].bottom - rows[i].top;
+      if (w < 40 || h < 18) continue;
+      const lw = Math.min(w, h * ratio, 190), lh = lw / ratio;
+      if (!best || lw * lh > best.a) best = { a: lw * lh, x, w, top: rows[i].top, h };
+    }
+    if (!best || best.a < 1400) { lg.style.display = 'none'; return; }
+    Object.assign(lg.style, { display: 'block', left: best.x - cr.left + 'px', top: best.top - cr.top + 'px', width: best.w + 'px', height: best.h + 'px', backgroundPosition: 'right center' });
+  });
+}
+let plT; addEventListener('resize', () => { clearTimeout(plT); plT = setTimeout(placeLogos, 120); });
+document.fonts?.ready.then(() => placeLogos());
 function card(e) {
   const lg = logoOf(e);
-  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` style="--logo:url('logos/${lg[0]}');--logo-d:url('logos/${lg[1]}')"` : ''}>
+  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` data-logo="${lg[0]}" style="--logo:url('logos/${lg[0]}');--logo-d:url('logos/${lg[1]}')"` : ''}>
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
     <p class="meta">${hasTime(e.d) ? `<span>${esc(fTime(e.d))}&nbsp;·&nbsp;</span>` : ''}<span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span>${e.dist != null ? `<span>&nbsp;·&nbsp;<span class="dist">a ${fKm(e.dist)}</span></span>` : ''}</p>
     <p class="tname" title="${esc(e.name)}">${esc(e.name)}</p>
-    <div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
+    ${lg ? '<i class="lg" aria-hidden="true"></i>' : ''}<div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
   </article>`;
 }
 // La lista enseña solo los torneos de las tiendas que se ven en el mapa, de 10 en 10
@@ -396,6 +428,7 @@ function drawList(more) {
   const by = new Map();
   for (const e of vis) { const k = e.d.toDateString(); if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
   $('list').innerHTML = [...by.values()].map(a => `<section class="day"><h3>${esc(cap(fDay(a[0].d)))}</h3><div class="cards">${a.map(card).join('')}</div></section>`).join('') + btn;
+  placeLogos();
 }
 function drawSide() {
   const up = events.filter(e => e.d >= today());
