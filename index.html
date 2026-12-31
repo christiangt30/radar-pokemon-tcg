@@ -113,6 +113,8 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .day{margin-top:22px}
 .day h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--line);margin-bottom:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.ev.haslogo{position:relative;overflow:hidden;isolation:isolate}
+.ev.haslogo::before{content:"";position:absolute;z-index:-1;right:-14px;top:50%;width:46%;max-width:190px;aspect-ratio:1.2;transform:translateY(-50%) rotate(-8deg);background:var(--logo) center/contain no-repeat;opacity:.14;filter:blur(1.5px);pointer-events:none}
 .ev{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent;display:grid;gap:3px;line-height:1.45;min-width:0;grid-template-columns:minmax(0,1fr)}
 .ev button{font:600 14px/1.45 Inter,sans-serif;background:none;border:0;padding:0;color:var(--redInk);cursor:pointer;text-decoration:underline}
 :root[data-theme=dark] .ev button{color:#ff7b81}
@@ -354,8 +356,12 @@ function showOnMap(k) {
 // Nombre corto de la comunidad para que la línea de hora, lugar y distancia quepa en una línea
 const SHORT = { 'Comunidad de Madrid': 'Madrid', 'Comunidad Valenciana': 'C. Valenciana', 'Región de Murcia': 'Murcia', 'Islas Baleares': 'Baleares', 'Castilla-La Mancha': 'C.-La Mancha', 'Castilla y León': 'C. y León' };
 const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r; };
+// Logos de tiendas (carpeta logos/), por nombre normalizado de la tienda
+const LOGOS = { 'somos juegos': 'somos-juegos.webp' };
+const logoOf = e => LOGOS[norm(e.store).trim()];
 function card(e) {
-  return `<article class="ev ${e.type}">
+  const lg = logoOf(e);
+  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` style="--logo:url('logos/${lg}')"` : ''}>
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
     <p class="meta">${hasTime(e.d) ? `<span>${esc(fTime(e.d))}&nbsp;·&nbsp;</span>` : ''}<span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span>${e.dist != null ? `<span>&nbsp;·&nbsp;<span class="dist">a ${fKm(e.dist)}</span></span>` : ''}</p>
