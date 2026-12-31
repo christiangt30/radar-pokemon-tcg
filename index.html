@@ -376,7 +376,7 @@ function placeLogos() {
   document.querySelectorAll('#list .ev.haslogo').forEach(c => {
     const lg = c.querySelector('.lg'); if (!lg) return;
     const cr = c.getBoundingClientRect(); if (!cr.width) return;
-    const right = cr.right - 18, gap = 14, ratio = logoRatio(c.dataset.logo);
+    const right = cr.right - 18, gap = 24, vgap = 10, ratio = logoRatio(c.dataset.logo);
     const rows = [...c.children].filter(x => x !== lg && !x.classList.contains('links')).map(x => {
       const r = document.createRange(); r.selectNodeContents(x); const t = r.getBoundingClientRect(), b = x.getBoundingClientRect();
       return { end: t.width ? t.right : b.left, top: b.top, bottom: b.bottom };
@@ -384,10 +384,12 @@ function placeLogos() {
     let best = null;
     for (let i = 0; i < rows.length; i++) for (let j = i; j < rows.length; j++) {
       const span = rows.slice(i, j + 1), x = Math.max(...span.map(r => r.end)) + gap;
-      const w = right - x, h = rows[j].bottom - rows[i].top;
+      // Margen arriba y abajo cuando hay otra línea pegada, para que el logo respire
+      const top = rows[i].top + (i > 0 ? vgap : 0), bottom = rows[j].bottom - (j < rows.length - 1 ? vgap : 0);
+      const w = right - x, h = bottom - top;
       if (w < 40 || h < 18) continue;
       const lw = Math.min(w, h * ratio, 190), lh = lw / ratio;
-      if (!best || lw * lh > best.a) best = { a: lw * lh, x, w, top: rows[i].top, h };
+      if (!best || lw * lh > best.a) best = { a: lw * lh, x, w, top, h };
     }
     if (!best || best.a < 1400) { lg.style.display = 'none'; return; }
     Object.assign(lg.style, { display: 'block', left: best.x - cr.left + 'px', top: best.top - cr.top + 'px', width: best.w + 'px', height: best.h + 'px', backgroundPosition: 'right center' });
