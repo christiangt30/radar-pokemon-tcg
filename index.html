@@ -367,7 +367,7 @@ const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || n
 // Logos de tiendas (carpeta logos/), por nombre normalizado de la tienda
 // Un nombre de archivo, o [tema claro, tema oscuro] si el logo necesita otra versión sobre fondo oscuro
 const KINGDOM = ['kingdom-wargames.webp', 'kingdom-wargames-dark.webp'];
-const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM };
+const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM, 'el turno extra': ['el-turno-extra.webp', 'el-turno-extra-dark.webp'] };
 const logoOf = e => { const v = LOGOS[norm(e.store).trim()]; return v && (Array.isArray(v) ? v : [v, v]); };
 function card(e) {
   const lg = logoOf(e);
