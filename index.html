@@ -114,7 +114,7 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .day h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--line);margin-bottom:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .ev.haslogo{position:relative;overflow:hidden;isolation:isolate}
-.ev .lg{position:absolute;z-index:-1;background:var(--logo) center/contain no-repeat;opacity:.3;filter:blur(1px);pointer-events:none;display:none}
+.ev .lg{position:absolute;z-index:-1;background:var(--logo) center/contain no-repeat;opacity:.3;pointer-events:none;display:none}
 :root[data-theme=dark] .ev .lg{background-image:var(--logo-d)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev .lg{background-image:var(--logo-d)}}
 .ev{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent;display:grid;gap:3px;line-height:1.45;min-width:0;grid-template-columns:minmax(0,1fr)}
@@ -377,6 +377,7 @@ function logoRatio(f) {
   const im = new Image(); im.onload = () => { RATIO.set(f, im.naturalWidth / im.naturalHeight); placeLogos(); }; im.src = 'logos/' + f;
   return 2;
 }
+const LOGO_AREA = 5000, LOGO_MAX_H = 74, LOGO_MAX_W = 150;
 function placeLogos() {
   document.querySelectorAll('#list .ev.haslogo').forEach(c => {
     const lg = c.querySelector('.lg'); if (!lg) return;
@@ -386,18 +387,23 @@ function placeLogos() {
       const r = document.createRange(); r.selectNodeContents(x); const t = r.getBoundingClientRect(), b = x.getBoundingClientRect();
       return { end: t.width ? t.right : b.left, top: b.top, bottom: b.bottom };
     });
+    // Todos los logos buscan la misma superficie (alargados más anchos, cuadrados más altos), con topes de alto y ancho
+    let tw = Math.sqrt(LOGO_AREA * ratio), th = tw / ratio;
+    const k = Math.min(1, LOGO_MAX_H / th, LOGO_MAX_W / tw); tw *= k; th *= k;
     let best = null;
     for (let i = 0; i < rows.length; i++) for (let j = i; j < rows.length; j++) {
       const span = rows.slice(i, j + 1), x = Math.max(...span.map(r => r.end)) + gap;
       // Margen arriba y abajo cuando hay otra línea pegada, para que el logo respire
       const top = rows[i].top + (i > 0 ? vgap : 0), bottom = rows[j].bottom - (j < rows.length - 1 ? vgap : 0);
       const w = right - x, h = bottom - top;
-      if (w < 40 || h < 18) continue;
-      const lw = Math.min(w, h * ratio, 190), lh = lw / ratio;
-      if (!best || lw * lh > best.a) best = { a: lw * lh, x, w, top, h };
+      if (w < 30 || h < 18) continue;
+      const sc = Math.min(1, w / tw, h / th);
+      if (!best || sc > best.sc + 1e-3) best = { sc, top, h };
     }
-    if (!best || best.a < 1400) { lg.style.display = 'none'; return; }
-    Object.assign(lg.style, { display: 'block', left: best.x - cr.left + 'px', top: best.top - cr.top + 'px', width: best.w + 'px', height: best.h + 'px', backgroundPosition: 'right center' });
+    if (!best || best.sc < 0.6) { lg.style.display = 'none'; return; }
+    const lw = tw * best.sc, lh = th * best.sc;
+    // Medidas en píxeles enteros: evita líneas finas al dibujar el logo en algunos móviles
+    Object.assign(lg.style, { display: 'block', left: Math.round(right - lw - cr.left) + 'px', top: Math.round(best.top + (best.h - lh) / 2 - cr.top) + 'px', width: Math.round(lw) + 'px', height: Math.round(lh) + 'px', backgroundPosition: 'center' });
   });
 }
 let plT; addEventListener('resize', () => { clearTimeout(plT); plT = setTimeout(placeLogos, 120); });
