@@ -116,6 +116,8 @@ main h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .ev.haslogo{position:relative;overflow:hidden;isolation:isolate}
 .ev.haslogo::before{content:"";position:absolute;z-index:-1;top:12px;right:14px;bottom:46px;width:40%;max-width:180px;background:var(--logo) right center/contain no-repeat;opacity:.3;filter:blur(1px);pointer-events:none}
+:root[data-theme=dark] .ev.haslogo::before{background-image:var(--logo-d)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev.haslogo::before{background-image:var(--logo-d)}}
 .ev{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent;display:grid;gap:3px;line-height:1.45;min-width:0;grid-template-columns:minmax(0,1fr)}
 .ev button{font:600 14px/1.45 Inter,sans-serif;background:none;border:0;padding:0;color:var(--redInk);cursor:pointer;text-decoration:underline}
 :root[data-theme=dark] .ev button{color:#ff7b81}
@@ -339,7 +341,7 @@ function drawDots() {
         st.sel = k;
         // Logo de la tienda de fondo: va en el contenedor del globo para que no se mueva al desplazar la lista
         const c = ev.popup.getElement()?.querySelector('.leaflet-popup-content-wrapper'), lg = logoOf(gByK.get(k).e);
-        if (c) { c.classList.toggle('haslogo', !!lg); c.style.setProperty('--logo', lg ? `url('logos/${lg}')` : ''); }
+        if (c) { c.classList.toggle('haslogo', !!lg); c.style.setProperty('--logo', lg ? `url('logos/${lg[0]}')` : ''); }
       });
       m.on('popupclose', () => { if (st.sel === k) st.sel = null; });
       markers.set(k, m); cluster.addLayer(m);
@@ -363,11 +365,13 @@ function showOnMap(k) {
 const SHORT = { 'Comunidad de Madrid': 'Madrid', 'Comunidad Valenciana': 'C. Valenciana', 'Región de Murcia': 'Murcia', 'Islas Baleares': 'Baleares', 'Castilla-La Mancha': 'C.-La Mancha', 'Castilla y León': 'C. y León' };
 const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r; };
 // Logos de tiendas (carpeta logos/), por nombre normalizado de la tienda
-const LOGOS = { 'somos juegos': 'somos-juegos.webp' };
-const logoOf = e => LOGOS[norm(e.store).trim()];
+// Un nombre de archivo, o [tema claro, tema oscuro] si el logo necesita otra versión sobre fondo oscuro
+const KINGDOM = ['kingdom-wargames.webp', 'kingdom-wargames-dark.webp'];
+const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM };
+const logoOf = e => { const v = LOGOS[norm(e.store).trim()]; return v && (Array.isArray(v) ? v : [v, v]); };
 function card(e) {
   const lg = logoOf(e);
-  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` style="--logo:url('logos/${lg}')"` : ''}>
+  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` style="--logo:url('logos/${lg[0]}');--logo-d:url('logos/${lg[1]}')"` : ''}>
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
     <p class="meta">${hasTime(e.d) ? `<span>${esc(fTime(e.d))}&nbsp;·&nbsp;</span>` : ''}<span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span>${e.dist != null ? `<span>&nbsp;·&nbsp;<span class="dist">a ${fKm(e.dist)}</span></span>` : ''}</p>
