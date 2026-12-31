@@ -62,7 +62,6 @@ header p{margin:6px auto 0;max-width:60ch;color:#ffffff}
 .me{display:block;width:100%;height:100%;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e833,0 1px 4px #0006}
 .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 8px 26px #0005}
 .leaflet-popup-content{margin:12px 14px;min-width:220px;max-height:300px;overflow:auto;color:#16181c}
-.leaflet-popup-content-wrapper.haslogo{background:linear-gradient(#ffffffdb,#ffffffdb),var(--logo) right -16px center/55% auto no-repeat,#fff}
 .tp h4{margin:0 18px 2px 0;font:700 17px/1.2 "Chakra Petch",sans-serif}
 .tp .where{color:#5b5f66;margin:0 0 6px}
 .tp .it{border-top:1px solid #e6e2da;padding:8px 0 4px;display:grid;gap:2px}
@@ -337,12 +336,7 @@ function drawDots() {
       const k = g.k, n = g.evs.length;
       const m = L.marker([g.e.lat, g.e.lon], { icon: pinIcon(g, soonT), title: `${g.e.store}, ${g.e.city}`, alt: `${g.e.store}: ${n} torneo${n > 1 ? 's' : ''}`, riseOnHover: true, zIndexOffset: (g.far ? 0 : 1000) + (g.cup ? 500 : 0) })
         .bindPopup(() => popHtml(gByK.get(k)), { maxWidth: 300, autoPanPadding: [20, 20] });
-      m.on('popupopen', ev => {
-        st.sel = k;
-        // Logo de la tienda de fondo: va en el contenedor del globo para que no se mueva al desplazar la lista
-        const c = ev.popup.getElement()?.querySelector('.leaflet-popup-content-wrapper'), lg = logoOf(gByK.get(k).e);
-        if (c) { c.classList.toggle('haslogo', !!lg); c.style.setProperty('--logo', lg ? `url('logos/${lg[0]}')` : ''); }
-      });
+      m.on('popupopen', () => { st.sel = k; });
       m.on('popupclose', () => { if (st.sel === k) st.sel = null; });
       markers.set(k, m); cluster.addLayer(m);
     }
