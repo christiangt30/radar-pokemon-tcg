@@ -1,0 +1,405 @@
+{
+  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa».",
+  "tiendas": {
+    "Alpaca Chinchona": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Asociación Calle Victoria": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Astora Comics": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Avalon": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Calle": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Capa y Espada Hobbies": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Casa Cima": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Cañón Cosmo Store": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Celaeno Comics": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Centro Intergeneracional Santa María la Real": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Chikaku": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "City Of Cards": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Colossal Store": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Dcomic": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Decktcg": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Distrito Zero Bilbao": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Distrito Zero Tolosa": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Distrito Zero Valladolid": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Distrito Zero Vitoria": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Distrito Zero Zentro": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Dracs I Daus": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "El Duelista": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "El Encuentro": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "El Orco Rojo S.L": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "El Turno Extra": {
+      "whatsapp": "https://chat.whatsapp.com/Hc5dsO4P1H256yGbuGGQRV",
+      "registro": ""
+    },
+    "Empire Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Flavi": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Friki Bunker": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Friki Galaxy": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "G3Skedio": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Galarian Cards": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Gamers": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Gladius Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Heretica Store": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Holoplaza": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Homelands": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Homoludicus Granollers": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Homoludicus Valencia": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Hotei Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Ingenio Bcn Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Jupiter Alcobendas": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Jupiter Ourense": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Júpiter Badajoz": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Júpiter Juegos Ciudad Real": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Kingdom Wargames Valencia": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Kingdom Wargarmes": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Base Rebelde": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Ciénaga Hobby Shop": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Colmena TCG": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Escotilla Juegos": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Màquina del Temps": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Tienda Scum": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "La Torre Karin Store": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Latveria": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Llibreria Kritik": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Ludicón": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Ludokai": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Manhattan Comics Xativa": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Mano del Friki": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Metropolis Center": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Metrópolis Cómics Coruña": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Metrópolis Cómics Ferrol": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Metrópolis Cómics Vilagarcía": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Mikrokosmos": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Minas de Moria SL": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Monster Cards": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Mulligan": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Mythic, Your Shop": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Naips": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Nakama Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Only-Cards": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Panda Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Planeta Mozo": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Riftnexus": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Santa Ana Friki": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Saruman Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Shark Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Shark Games Antequera": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Shark Games Center": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Shinigami Comics": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Somos Juegos": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "TCG Legacy": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Tienda Dragonct": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Tienda Geeklogia": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Tienda Mulligan": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Topdeck Store": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Totem": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Tpk Hobby & Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Troya": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Tsuki Center": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Ulduar": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Unchained Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Universe TCG": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Universe TCG - Barberà del Vallès": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Va de Jocs": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Vanilla Games": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Vulca Comics": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Xpoly TCG Store": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Xpoly Wargames": {
+      "whatsapp": "",
+      "registro": ""
+    },
+    "Zentral Games": {
+      "whatsapp": "",
+      "registro": ""
+    }
+  }
+}

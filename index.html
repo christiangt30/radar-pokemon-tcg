@@ -408,6 +408,14 @@ function placeLogos() {
 }
 let plT; addEventListener('resize', () => { clearTimeout(plT); plT = setTimeout(placeLogos, 120); });
 document.fonts?.ready.then(() => placeLogos());
+// Enlaces de cada tienda (tiendas.json): grupo de WhatsApp e inscripción.
+// "registro" puede llevar {id} o {codigo}, que se cambian por los del torneo, para enlazar cada torneo a su página de inscripción.
+let SHOPS = {};
+const linkOf = (e, k) => {
+  const v = (SHOPS[norm(e.store).trim()] || {})[k]; if (!v || !/^https?:\/\//.test(v)) return '';
+  const code = (e.url || '').split('/').filter(Boolean).pop() || '';
+  return v.replace('{id}', encodeURIComponent(e.id)).replace('{codigo}', encodeURIComponent(code));
+};
 function card(e) {
   const lg = logoOf(e);
   return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` data-logo="${lg[0]}" style="--logo:url('logos/${lg[0]}');--logo-d:url('logos/${lg[1]}')"` : ''}>
@@ -415,7 +423,7 @@ function card(e) {
     <h4>${esc(e.store)}</h4>
     <p class="meta"><span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span></p>
     ${hasTime(e.d) || e.dist != null ? `<p class="meta">${[hasTime(e.d) ? esc(fTime(e.d)) : '', e.dist != null ? `<span class="dist">a ${fKm(e.dist)}</span>` : ''].filter(Boolean).join('&nbsp;·&nbsp;')}</p>` : ''}
-    ${lg ? '<i class="lg" aria-hidden="true"></i>' : ''}<div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
+    ${lg ? '<i class="lg" aria-hidden="true"></i>' : ''}<div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${linkOf(e, 'whatsapp') ? `<a href="${esc(linkOf(e, 'whatsapp'))}" target="_blank" rel="noopener">Grupo de WhatsApp</a>` : ''}${linkOf(e, 'registro') ? `<a href="${esc(linkOf(e, 'registro'))}" target="_blank" rel="noopener">Inscribirse</a>` : ''}</div>
   </article>`;
 }
 // La lista enseña solo los torneos de las tiendas que se ven en el mapa, de 10 en 10
@@ -637,6 +645,7 @@ const STORE_NAME = { 'jupiter juegos madrid norte': 'Jupiter Alcobendas' };
 
 // --- Carga de datos ---
 $('range').value = st.range;
+fetch('tiendas.json').then(r => r.json()).then(d => { SHOPS = Object.fromEntries(Object.entries(d.tiendas || {}).map(([k, v]) => [norm(k).trim(), v])); if (events.length) drawList(all); }).catch(() => {});
 fetch('events.json').then(r => r.json()).then(data => {
   events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, store: STORE_NAME[norm(e.store).trim()] || e.store, id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
   const regions = [...new Set(events.map(e => e.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
