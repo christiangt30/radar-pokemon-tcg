@@ -407,8 +407,8 @@ function card(e) {
   return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` data-logo="${lg[0]}" style="--logo:url('logos/${lg[0]}');--logo-d:url('logos/${lg[1]}')"` : ''}>
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
-    <p class="meta">${hasTime(e.d) ? `<span>${esc(fTime(e.d))}&nbsp;·&nbsp;</span>` : ''}<span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span>${e.dist != null ? `<span>&nbsp;·&nbsp;<span class="dist">a ${fKm(e.dist)}</span></span>` : ''}</p>
-    <p class="tname" title="${esc(e.name)}">${esc(e.name)}</p>
+    <p class="meta"><span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span></p>
+    ${hasTime(e.d) || e.dist != null ? `<p class="meta">${[hasTime(e.d) ? esc(fTime(e.d)) : '', e.dist != null ? `<span class="dist">a ${fKm(e.dist)}</span>` : ''].filter(Boolean).join('&nbsp;·&nbsp;')}</p>` : ''}
     ${lg ? '<i class="lg" aria-hidden="true"></i>' : ''}<div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Ficha oficial</a>` : ''}<a href="${esc(e.maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
   </article>`;
 }
