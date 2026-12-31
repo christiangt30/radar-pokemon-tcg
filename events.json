@@ -1,7 +1,21 @@
 {
-"updated": "2026-12-31T07:03",
+"updated": "2026-12-31T18:55",
 "source": "pokedata.ovh",
 "events": [
+{
+"id": "5e3aeffc-1bae-4e7f-960f-66d81ae50a00",
+"name": "Torneo Fin de Año",
+"type": "chal",
+"game": "tcg",
+"start": "2026-12-31T10:00",
+"store": "La Cueva Roja",
+"city": "Dos Hermanas",
+"region": "Andalucía",
+"lat": 37.2859,
+"lon": -5.91428,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-025737/",
+"maps": "https://www.google.com/maps/search/?api=1&query=37.2859,-5.91428"
+},
 {
 "id": "6a1ce964-f537-401d-bfb6-12d974599106",
 "name": "eLeagueCup",
@@ -339,6 +353,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.6445,-0.897116"
 },
 {
+"id": "c5e7d35e-9df0-4291-9d1e-dbef96303970",
+"name": "Challenge Enero Alita SDC",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-09T17:00",
+"store": "Alita Comics",
+"city": "Santiago de Compostela",
+"region": "Galicia",
+"lat": 42.8753,
+"lon": -8.54978,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013420/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.8753,-8.54978"
+},
+{
 "id": "b55ce382-6137-473f-876e-c278f5c370c8",
 "name": "Challenge TCG Enero 09/01",
 "type": "chal",
@@ -351,6 +379,20 @@
 "lon": -0.03689,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002258/",
 "maps": "https://www.google.com/maps/search/?api=1&query=39.9898,-0.036889"
+},
+{
+"id": "9a469783-ae34-4198-b137-9c48d9a936bb",
+"name": "Desafio de liga",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-09T17:00",
+"store": "El Cau Lúdic",
+"city": "Can Cortes i la Pedra Llarga",
+"region": "Cataluña",
+"lat": 41.5873,
+"lon": 2.17625,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013411/",
+"maps": "https://www.google.com/maps/search/?api=1&query=41.5873,2.17625"
 },
 {
 "id": "a8f5e0c8-bd36-42bd-9945-31f2a9db2206",
@@ -731,6 +773,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=43.4627,-3.81416"
 },
 {
+"id": "810930d9-fa20-44bd-ac41-1d6a54a074d9",
+"name": "TCG League Challenge ENERO DRAGONCT",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-16T10:00",
+"store": "Tienda Dragonct",
+"city": "Cartagena",
+"region": "Región de Murcia",
+"lat": 37.6076,
+"lon": -0.98334,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008608/",
+"maps": "https://www.google.com/maps/search/?api=1&query=37.6076,-0.983337"
+},
+{
 "id": "21ed777a-0ac0-44a2-9a7f-98bf3263be3a",
 "name": "Chikaku Cup Enero",
 "type": "cup",
@@ -829,20 +885,6 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=42.5462,-6.58975"
 },
 {
-"id": "4b2df6f7-a8d7-4574-aafb-b7305101e34d",
-"name": "League Challenge",
-"type": "chal",
-"game": "tcg",
-"start": "2027-01-16T16:30",
-"store": "Gamers",
-"city": "Palma",
-"region": "Islas Baleares",
-"lat": 39.5808,
-"lon": 2.65906,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002830/",
-"maps": "https://www.google.com/maps/search/?api=1&query=39.5808,2.65906"
-},
-{
 "id": "f56c63e8-c7d6-4640-b1cd-08c756ef81d3",
 "name": "Ludicón Challenger Jaunary",
 "type": "chal",
@@ -897,6 +939,20 @@
 "lon": 2.13133,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-004377/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.3827,2.13133"
+},
+{
+"id": "4c6bde99-db6c-424d-a413-a1ffba7981e6",
+"name": "SFRIKI CHALLENGE",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-16T17:00",
+"store": "Santa Ana Friki",
+"city": "Cartagena",
+"region": "Región de Murcia",
+"lat": 37.6055,
+"lon": -0.98231,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013355/",
+"maps": "https://www.google.com/maps/search/?api=1&query=37.6055,-0.982306"
 },
 {
 "id": "adaa8028-5700-4ba3-a0f6-cf760af06a64",
@@ -1179,20 +1235,6 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.4185,2.00001"
 },
 {
-"id": "810930d9-fa20-44bd-ac41-1d6a54a074d9",
-"name": "TCG League Challenge ENERO DRAGONCT",
-"type": "chal",
-"game": "tcg",
-"start": "2027-01-23T10:00",
-"store": "Tienda Dragonct",
-"city": "Cartagena",
-"region": "Región de Murcia",
-"lat": 37.6076,
-"lon": -0.98334,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008608/",
-"maps": "https://www.google.com/maps/search/?api=1&query=37.6076,-0.983337"
-},
-{
 "id": "e50b9cf8-771e-4622-9b1d-bf1186316a11",
 "name": "League Cup Invierno",
 "type": "cup",
@@ -1303,6 +1345,20 @@
 "lon": -13.5873,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008583/",
 "maps": "https://www.google.com/maps/search/?api=1&query=28.9561,-13.5873"
+},
+{
+"id": "4b2df6f7-a8d7-4574-aafb-b7305101e34d",
+"name": "League Challenge",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-23T16:30",
+"store": "Gamers",
+"city": "Palma",
+"region": "Islas Baleares",
+"lat": 39.5808,
+"lon": 2.65906,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-002830/",
+"maps": "https://www.google.com/maps/search/?api=1&query=39.5808,2.65906"
 },
 {
 "id": "a42c4b4a-f3e1-48a6-88a5-6da227ce7432",
@@ -1613,6 +1669,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=40.546,-3.651"
 },
 {
+"id": "addddc77-b225-4bfe-9398-926cc69f9fe1",
+"name": "Challenge TCG Enero Ateneo",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-30T17:00",
+"store": "Local Warning Team",
+"city": "Alacant / Alicante",
+"region": "Comunidad Valenciana",
+"lat": 38.3481,
+"lon": -0.49844,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013513/",
+"maps": "https://www.google.com/maps/search/?api=1&query=38.3481,-0.498438"
+},
+{
 "id": "da1e7379-ed70-4990-9b7e-288825dde7bd",
 "name": "League Challenge en Heretica Store",
 "type": "chal",
@@ -1725,6 +1795,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=41.6766,2.78935"
 },
 {
+"id": "7d0f40ee-c2e3-4b8a-a16a-44d6fccbf25b",
+"name": "League Cup Q2 Alita SDC",
+"type": "cup",
+"game": "tcg",
+"start": "2027-02-06T11:00",
+"store": "Alita Comics",
+"city": "Santiago de Compostela",
+"region": "Galicia",
+"lat": 42.8753,
+"lon": -8.54978,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-006102/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.8753,-8.54978"
+},
+{
 "id": "09845d69-93db-43a6-b6b7-126ec69f15df",
 "name": "Desafío Totem Febrero",
 "type": "chal",
@@ -1751,6 +1835,20 @@
 "lon": 2.66088,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-004225/",
 "maps": "https://www.google.com/maps/search/?api=1&query=39.5785,2.66088"
+},
+{
+"id": "c7dd4254-0b5e-41b7-8bed-3b707285157e",
+"name": "Challenge Febrero Alita SDC",
+"type": "chal",
+"game": "tcg",
+"start": "2027-02-06T17:00",
+"store": "Alita Comics",
+"city": "Santiago de Compostela",
+"region": "Galicia",
+"lat": 42.8753,
+"lon": -8.54978,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-006103/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.8753,-8.54978"
 },
 {
 "id": "b2634a09-8d9c-47f3-be9e-9850368f3182",
@@ -2047,6 +2145,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=42.5462,-6.58975"
 },
 {
+"id": "41caf49b-43d1-423a-811b-c231c7924e20",
+"name": "League Challenge",
+"type": "chal",
+"game": "tcg",
+"start": "2027-02-13T16:30",
+"store": "Gamers",
+"city": "Palma",
+"region": "Islas Baleares",
+"lat": 39.5808,
+"lon": 2.65906,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002435/",
+"maps": "https://www.google.com/maps/search/?api=1&query=39.5808,2.65906"
+},
+{
 "id": "34a878c7-3f50-4053-900a-bb06edcac9ea",
 "name": "Challenge Febrero",
 "type": "chal",
@@ -2255,20 +2367,6 @@
 "lon": -8.41691,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002635/",
 "maps": "https://www.google.com/maps/search/?api=1&query=43.3624,-8.41691"
-},
-{
-"id": "41caf49b-43d1-423a-811b-c231c7924e20",
-"name": "League Challenge",
-"type": "chal",
-"game": "tcg",
-"start": "2027-02-20T16:30",
-"store": "Gamers",
-"city": "Palma",
-"region": "Islas Baleares",
-"lat": 39.5808,
-"lon": 2.65906,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002435/",
-"maps": "https://www.google.com/maps/search/?api=1&query=39.5808,2.65906"
 },
 {
 "id": "cb6be727-adc5-4f53-96ed-865f66b63a17",
