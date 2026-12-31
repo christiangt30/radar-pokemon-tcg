@@ -1,21 +1,7 @@
 {
-"updated": "2026-12-30T18:54",
+"updated": "2026-12-31T07:03",
 "source": "pokedata.ovh",
 "events": [
-{
-"id": "f2b93c6f-4e63-4c99-a614-163fa9b3859b",
-"name": "MR TCG League Challenge December",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-30T11:00",
-"store": "Monte Ronin",
-"city": "Valencia",
-"region": "Comunidad Valenciana",
-"lat": 39.4738,
-"lon": -0.34964,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-023755/",
-"maps": "https://www.google.com/maps/search/?api=1&query=39.4738,-0.349636"
-},
 {
 "id": "6a1ce964-f537-401d-bfb6-12d974599106",
 "name": "eLeagueCup",
@@ -493,6 +479,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=39.4959,-0.379467"
 },
 {
+"id": "fb7d7a24-7b33-43ed-8244-fe95af666ea0",
+"name": "Challenge POkemon tcg",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-14T17:30",
+"store": "Ludokai",
+"city": "la Garriga",
+"region": "Cataluña",
+"lat": 41.6866,
+"lon": 2.28439,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-012788/",
+"maps": "https://www.google.com/maps/search/?api=1&query=41.6866,2.28439"
+},
+{
 "id": "5d4a258c-e2e0-4a5a-ab8f-e25affd8f1ce",
 "name": "Pokémon TCG League Challenge January",
 "type": "chal",
@@ -605,6 +605,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=36.7029,-4.44251"
 },
 {
+"id": "4e5f3b38-8b47-4f0e-9338-88b0f7b3cf67",
+"name": "League cup gener 2027",
+"type": "cup",
+"game": "tcg",
+"start": "2027-01-16T09:30",
+"store": "Ludokai",
+"city": "la Garriga",
+"region": "Cataluña",
+"lat": 41.6866,
+"lon": 2.28439,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-012786/",
+"maps": "https://www.google.com/maps/search/?api=1&query=41.6866,2.28439"
+},
+{
 "id": "da6f19f6-cefe-4c01-80b5-67bfa7f47957",
 "name": "CUP Alpaca Pokémon TCG",
 "type": "cup",
@@ -715,20 +729,6 @@
 "lon": -3.81416,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-000656/",
 "maps": "https://www.google.com/maps/search/?api=1&query=43.4627,-3.81416"
-},
-{
-"id": "c3b8c74a-8e12-477f-85ce-aef262a1831d",
-"name": "League Cup TCG Legacy",
-"type": "cup",
-"game": "tcg",
-"start": "2027-01-16T10:00",
-"store": "TCG Legacy",
-"city": "Palleja",
-"region": "Cataluña",
-"lat": 41.4185,
-"lon": 2.00001,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-006769/",
-"maps": "https://www.google.com/maps/search/?api=1&query=41.4185,2.00001"
 },
 {
 "id": "21ed777a-0ac0-44a2-9a7f-98bf3263be3a",
@@ -1163,6 +1163,20 @@
 "lon": 2.04305,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-001689/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.3417,2.04305"
+},
+{
+"id": "c3b8c74a-8e12-477f-85ce-aef262a1831d",
+"name": "League Cup TCG Legacy",
+"type": "cup",
+"game": "tcg",
+"start": "2027-01-23T10:00",
+"store": "TCG Legacy",
+"city": "Palleja",
+"region": "Cataluña",
+"lat": 41.4185,
+"lon": 2.00001,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-006769/",
+"maps": "https://www.google.com/maps/search/?api=1&query=41.4185,2.00001"
 },
 {
 "id": "810930d9-fa20-44bd-ac41-1d6a54a074d9",
@@ -2087,6 +2101,20 @@
 "lon": 2.66186,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-002610/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.6154,2.66186"
+},
+{
+"id": "16e7788e-06cb-4bb2-abbd-fef37d099c0d",
+"name": "Challenge POkemon tcg",
+"type": "chal",
+"game": "tcg",
+"start": "2027-02-18T17:30",
+"store": "Ludokai",
+"city": "la Garriga",
+"region": "Cataluña",
+"lat": 41.6866,
+"lon": 2.28439,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-02-006023/",
+"maps": "https://www.google.com/maps/search/?api=1&query=41.6866,2.28439"
 },
 {
 "id": "0dc6faa6-ea2f-4ebd-9386-5b0fd6de7b6f",
