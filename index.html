@@ -357,10 +357,12 @@ function showOnMap(k) {
 
 // Datos propios de cada tienda (tiendas.json): distrito, grupo de WhatsApp e inscripción
 let SHOPS = {};
+// Por nombre exacto; en cadenas (Júpiter) también por cadena + ciudad, p. ej. «Jupiter Alcorcón»
+const shopOf = e => { const n = norm(e.store).trim(), ch = CHAINS.find(([p]) => n.startsWith(p)); return SHOPS[n] || (ch && SHOPS[ch[0] + ' ' + norm(e.city).trim()]) || {}; };
 // Nombre corto de la comunidad para que la línea de hora, lugar y distancia quepa en una línea
 const SHORT = { 'Comunidad de Madrid': 'Madrid', 'Comunidad Valenciana': 'C. Valenciana', 'Región de Murcia': 'Murcia', 'Islas Baleares': 'Baleares', 'Castilla-La Mancha': 'C.-La Mancha', 'Castilla y León': 'C. y León' };
 const place = e => {
-  const dis = (SHOPS[norm(e.store).trim()] || {}).distrito;
+  const dis = shopOf(e).distrito;
   if (dis) return dis + ', ' + e.city;
   const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r;
 };
@@ -417,7 +419,7 @@ document.fonts?.ready.then(() => placeLogos());
 // Enlaces de cada tienda (tiendas.json): grupo de WhatsApp e inscripción.
 // "registro" puede llevar {id} o {codigo}, que se cambian por los del torneo, para enlazar cada torneo a su página de inscripción.
 const linkOf = (e, k) => {
-  const sh = SHOPS[norm(e.store).trim()] || {};
+  const sh = shopOf(e);
   // Inscripción de un torneo concreto, por su fecha; si no hay, la general de la tienda
   const v = (k === 'registro' && (sh.inscripciones || {})[String(e.start).slice(0, 10)]) || sh[k]; if (!v || !/^https?:\/\//.test(v)) return '';
   const code = (e.url || '').split('/').filter(Boolean).pop() || '';
