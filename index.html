@@ -651,12 +651,15 @@ addEventListener('claude:export', e => e.detail.setRows('#list', listed.map(x =>
 
 // Nombres de tienda que se muestran distinto a como vienen en los datos oficiales
 const STORE_NAME = { 'jupiter juegos madrid norte': 'Jupiter Alcobendas' };
+// Tiendas que la fuente publica con otro nombre: si el nombre empieza así, se muestra el nuestro
+const STORE_PREFIX = [['dracarys', 'OZJuegos']];
+const storeName = s => { const n = norm(s).trim(); return STORE_NAME[n] || STORE_PREFIX.find(([p]) => n.startsWith(p))?.[1] || s; };
 
 // --- Carga de datos ---
 $('range').value = st.range;
 fetch('tiendas.json').then(r => r.json()).then(d => { SHOPS = Object.fromEntries(Object.entries(d.tiendas || {}).map(([k, v]) => [norm(k).trim(), v])); if (events.length) drawList(all); }).catch(() => {});
 fetch('events.json').then(r => r.json()).then(data => {
-  events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, store: STORE_NAME[norm(e.store).trim()] || e.store, id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
+  events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, store: storeName(e.store), id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
   const regions = [...new Set(events.map(e => e.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('region').insertAdjacentHTML('beforeend', regions.map(r => `<option>${esc(r)}</option>`).join(''));
   if (regions.includes(st.region)) $('region').value = st.region; else st.region = '';
