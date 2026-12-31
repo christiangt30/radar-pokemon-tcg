@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T21:35",
+"updated": "2026-12-31T23:57",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -311,6 +311,20 @@
 "maps": "https://www.google.com/maps/search/?api=1&query=43.2839,-2.96649"
 },
 {
+"id": "94cb8a4f-6c3e-4ea9-9985-c6f659979c69",
+"name": "Desafío de Liga Vilagarcía",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-09T11:00",
+"store": "Metrópolis Cómics Vilagarcía",
+"city": "Vilagarcia",
+"region": "Galicia",
+"lat": 42.5975,
+"lon": -8.76409,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013661/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.5975,-8.76409"
+},
+{
 "id": "3cd5e75e-29a3-4416-9712-4dcad4e4646b",
 "name": "Desafío Totem",
 "type": "chal",
@@ -393,6 +407,20 @@
 "lon": 2.17625,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013411/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.5873,2.17625"
+},
+{
+"id": "89dfa7d4-96ef-48e9-a873-a020dfdf281b",
+"name": "Desafío de Liga Ferrol",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-09T18:00",
+"store": "Metrópolis Cómics Ferrol",
+"city": "Ferrol",
+"region": "Galicia",
+"lat": 43.4823,
+"lon": -8.23907,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013662/",
+"maps": "https://www.google.com/maps/search/?api=1&query=43.4823,-8.23907"
 },
 {
 "id": "a8f5e0c8-bd36-42bd-9945-31f2a9db2206",
