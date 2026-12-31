@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa».",
+  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa». «barrio» (opcional) se muestra delante de la ciudad, por ejemplo «Gaztambide, Madrid».",
   "tiendas": {
     "Alpaca Chinchona": {
       "whatsapp": "",
@@ -182,6 +182,7 @@
       "registro": ""
     },
     "Kingdom Wargarmes": {
+      "barrio": "Pueblo Nuevo",
       "whatsapp": "",
       "registro": ""
     },
@@ -238,6 +239,7 @@
       "registro": ""
     },
     "Metropolis Center": {
+      "barrio": "Gaztambide",
       "whatsapp": "",
       "registro": ""
     },
@@ -322,6 +324,7 @@
       "registro": ""
     },
     "Somos Juegos": {
+      "barrio": "Pinar del Rey",
       "whatsapp": "",
       "registro": ""
     },

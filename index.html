@@ -355,9 +355,15 @@ function showOnMap(k) {
 }
 
 
+// Datos propios de cada tienda (tiendas.json): barrio, grupo de WhatsApp e inscripción
+let SHOPS = {};
 // Nombre corto de la comunidad para que la línea de hora, lugar y distancia quepa en una línea
 const SHORT = { 'Comunidad de Madrid': 'Madrid', 'Comunidad Valenciana': 'C. Valenciana', 'Región de Murcia': 'Murcia', 'Islas Baleares': 'Baleares', 'Castilla-La Mancha': 'C.-La Mancha', 'Castilla y León': 'C. y León' };
-const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r; };
+const place = e => {
+  const bar = (SHOPS[norm(e.store).trim()] || {}).barrio;
+  if (bar) return bar + ', ' + e.city;
+  const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r;
+};
 // Logos de tiendas (carpeta logos/), por nombre normalizado de la tienda
 // Un nombre de archivo, o [tema claro, tema oscuro] si el logo necesita otra versión sobre fondo oscuro
 const JUPITER = ['jupiter-juegos.webp', 'jupiter-juegos-dark.webp'];
@@ -410,7 +416,6 @@ let plT; addEventListener('resize', () => { clearTimeout(plT); plT = setTimeout(
 document.fonts?.ready.then(() => placeLogos());
 // Enlaces de cada tienda (tiendas.json): grupo de WhatsApp e inscripción.
 // "registro" puede llevar {id} o {codigo}, que se cambian por los del torneo, para enlazar cada torneo a su página de inscripción.
-let SHOPS = {};
 const linkOf = (e, k) => {
   const v = (SHOPS[norm(e.store).trim()] || {})[k]; if (!v || !/^https?:\/\//.test(v)) return '';
   const code = (e.url || '').split('/').filter(Boolean).pop() || '';
