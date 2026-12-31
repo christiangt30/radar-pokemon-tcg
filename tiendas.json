@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa». «barrio» (opcional) se muestra delante de la ciudad, por ejemplo «Gaztambide, Madrid».",
+  "_ayuda": "Pon en cada tienda el enlace de su grupo de WhatsApp y el de inscripción (deja \"\" si no hay). En \"registro\" puedes usar {codigo}, que se cambia por el código del torneo en Play! Pokémon, o {id}. Una tienda sin enlaces solo muestra «Ver en el mapa». «barrio» (opcional) se muestra delante de la ciudad, por ejemplo «Gaztambide, Madrid». «inscripciones» (opcional) da un enlace de inscripción para cada torneo, por fecha (AAAA-MM-DD); tiene prioridad sobre «registro».",
   "tiendas": {
     "Alpaca Chinchona": {
       "whatsapp": "",
@@ -99,7 +99,12 @@
     },
     "El Turno Extra": {
       "whatsapp": "https://chat.whatsapp.com/Hc5dsO4P1H256yGbuGGQRV",
-      "registro": ""
+      "registro": "",
+      "inscripciones": {
+        "2027-01-02": "https://elturnoextra.es/products/pokemon-league-challenge-02-01-2027-el-turno-extra",
+        "2027-02-13": "https://elturnoextra.es/products/pokemon-league-challenge-13-02-2027-el-turno-extra",
+        "2027-02-27": "https://elturnoextra.es/products/pokemon-league-cup-27-02-2027-el-turno-extra"
+      }
     },
     "Empire Games": {
       "whatsapp": "",
@@ -361,7 +366,7 @@
       "registro": ""
     },
     "Tsuki Center": {
-      "whatsapp": "",
+      "whatsapp": "https://chat.whatsapp.com/JMYUulfIe0THchpTcDzKnK",
       "registro": ""
     },
     "Ulduar": {

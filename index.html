@@ -417,7 +417,9 @@ document.fonts?.ready.then(() => placeLogos());
 // Enlaces de cada tienda (tiendas.json): grupo de WhatsApp e inscripción.
 // "registro" puede llevar {id} o {codigo}, que se cambian por los del torneo, para enlazar cada torneo a su página de inscripción.
 const linkOf = (e, k) => {
-  const v = (SHOPS[norm(e.store).trim()] || {})[k]; if (!v || !/^https?:\/\//.test(v)) return '';
+  const sh = SHOPS[norm(e.store).trim()] || {};
+  // Inscripción de un torneo concreto, por su fecha; si no hay, la general de la tienda
+  const v = (k === 'registro' && (sh.inscripciones || {})[String(e.start).slice(0, 10)]) || sh[k]; if (!v || !/^https?:\/\//.test(v)) return '';
   const code = (e.url || '').split('/').filter(Boolean).pop() || '';
   return v.replace('{id}', encodeURIComponent(e.id)).replace('{codigo}', encodeURIComponent(code));
 };
@@ -428,7 +430,7 @@ function card(e) {
     <h4>${esc(e.store)}</h4>
     <p class="meta"><span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span></p>
     ${hasTime(e.d) || e.dist != null ? `<p class="meta">${[hasTime(e.d) ? esc(fTime(e.d)) : '', e.dist != null ? `<span class="dist">a ${fKm(e.dist)}</span>` : ''].filter(Boolean).join('&nbsp;·&nbsp;')}</p>` : ''}
-    ${lg ? '<i class="lg" aria-hidden="true"></i>' : ''}<div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${linkOf(e, 'whatsapp') ? `<a href="${esc(linkOf(e, 'whatsapp'))}" target="_blank" rel="noopener">Grupo de WhatsApp</a>` : ''}${linkOf(e, 'registro') ? `<a href="${esc(linkOf(e, 'registro'))}" target="_blank" rel="noopener">Inscribirse</a>` : ''}</div>
+    ${lg ? '<i class="lg" aria-hidden="true"></i>' : ''}<div class="links"><button type="button" data-k="${esc(gkey(e))}">Ver en el mapa</button>${linkOf(e, 'whatsapp') ? `<a href="${esc(linkOf(e, 'whatsapp'))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${linkOf(e, 'registro') ? `<a href="${esc(linkOf(e, 'registro'))}" target="_blank" rel="noopener">Inscribirse</a>` : ''}</div>
   </article>`;
 }
 // La lista enseña solo los torneos de las tiendas que se ven en el mapa, de 10 en 10
