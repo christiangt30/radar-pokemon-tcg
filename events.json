@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T18:55",
+"updated": "2026-12-31T21:35",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -407,6 +407,20 @@
 "lon": -2.4559,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008250/",
 "maps": "https://www.google.com/maps/search/?api=1&query=36.8425,-2.4559"
+},
+{
+"id": "f3cf6d4e-7fe4-49b9-bbde-a3a1d3f7921f",
+"name": "TCG League Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-10T09:30",
+"store": "Tienda Mana Vortex",
+"city": "Alacant / Alicante",
+"region": "Comunidad Valenciana",
+"lat": 38.3584,
+"lon": -0.49763,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013477/",
+"maps": "https://www.google.com/maps/search/?api=1&query=38.3584,-0.49763"
 },
 {
 "id": "d5906434-dc82-493d-9e71-7ae9e8633783",
