@@ -360,9 +360,13 @@ const SHORT = { 'Comunidad de Madrid': 'Madrid', 'Comunidad Valenciana': 'C. Val
 const place = e => { const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r; };
 // Logos de tiendas (carpeta logos/), por nombre normalizado de la tienda
 // Un nombre de archivo, o [tema claro, tema oscuro] si el logo necesita otra versión sobre fondo oscuro
+const JUPITER = ['jupiter-juegos.webp', 'jupiter-juegos-dark.webp'];
 const KINGDOM = ['kingdom-wargames.webp', 'kingdom-wargames-dark.webp'];
-const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM, 'el turno extra': ['el-turno-extra.webp', 'el-turno-extra-dark.webp'] };
-const logoOf = e => { const v = LOGOS[norm(e.store).trim()]; return v && (Array.isArray(v) ? v : [v, v]); };
+const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM, 'el turno extra': ['el-turno-extra.webp', 'el-turno-extra-dark.webp'],
+  'gladius games': ['gladius-games.webp', 'gladius-games-dark.webp'], 'tsuki center': ['tsuki-center.webp', 'tsuki-center-dark.webp'], 'panda games': ['panda-games.webp', 'panda-games-dark.webp'] };
+// Cadenas: cualquier tienda cuyo nombre empiece así lleva el mismo logo
+const CHAINS = [['jupiter', JUPITER]];
+const logoOf = e => { const n = norm(e.store).trim(), v = LOGOS[n] || CHAINS.find(([p]) => n.startsWith(p))?.[1]; return v && (Array.isArray(v) ? v : [v, v]); };
 // Coloca cada logo en el hueco libre a la derecha del texto, sin pisar ninguna línea ni los enlaces.
 // Prueba cada tramo seguido de líneas (etiqueta, tienda, hora y lugar, nombre) y se queda con el que deja el logo más grande.
 const RATIO = new Map();
@@ -621,10 +625,13 @@ addEventListener('claude:export', e => e.detail.setRows('#list', listed.map(x =>
   Fecha: fDay(x.d), Hora: hasTime(x.d) ? fTime(x.d) : '', Tipo: label(x.type), Torneo: x.name, Tienda: x.store, Ciudad: x.city, Comunidad: x.region, Distancia: x.dist != null ? fKm(x.dist) : '', 'Ficha oficial': x.url || '', Mapa: x.maps || ''
 }))));
 
+// Nombres de tienda que se muestran distinto a como vienen en los datos oficiales
+const STORE_NAME = { 'jupiter juegos madrid norte': 'Jupiter Alcobendas' };
+
 // --- Carga de datos ---
 $('range').value = st.range;
 fetch('events.json').then(r => r.json()).then(data => {
-  events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
+  events = (data.events || []).filter(e => e.game === 'tcg' && (e.type === 'cup' || e.type === 'chal')).map(e => ({ ...e, store: STORE_NAME[norm(e.store).trim()] || e.store, id: String(e.id), d: parse(e.start) })).sort((a, b) => a.d - b.d);
   const regions = [...new Set(events.map(e => e.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('region').insertAdjacentHTML('beforeend', regions.map(r => `<option>${esc(r)}</option>`).join(''));
   if (regions.includes(st.region)) $('region').value = st.region; else st.region = '';
