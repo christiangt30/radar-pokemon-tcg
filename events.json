@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T07:08",
+"updated": "2027-01-01T16:59",
 "source": "pokedata.ovh",
 "events": [
 {
@@ -1107,6 +1107,20 @@
 "lon": -3.84824,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-008845/",
 "maps": "https://www.google.com/maps/search/?api=1&query=40.34,-3.84824"
+},
+{
+"id": "deef703c-d42c-4ea8-b5e6-1b12e8cb746c",
+"name": "Desafío de Liga TCG - 17/01 Santuario Arcano",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-17T10:00",
+"store": "Santurario Arcano",
+"city": "Pamplona / Iruna",
+"region": "Navarra",
+"lat": 42.8326,
+"lon": -1.63297,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-014183/",
+"maps": "https://www.google.com/maps/search/?api=1&query=42.8326,-1.63297"
 },
 {
 "id": "ce7c56ef-3012-4231-8120-9d67008db4a9",
