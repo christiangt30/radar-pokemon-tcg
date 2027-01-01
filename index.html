@@ -372,7 +372,8 @@ const JUPITER = ['jupiter-juegos.webp', 'jupiter-juegos-dark.webp'];
 const KINGDOM = ['kingdom-wargames.webp', 'kingdom-wargames-dark.webp'];
 const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM, 'kingdom wargarmes': KINGDOM, 'kingdom wargames valencia': KINGDOM, 'el turno extra': ['el-turno-extra.webp', 'el-turno-extra-dark.webp'],
   'gladius games': ['gladius-games.webp', 'gladius-games-dark.webp'], 'tsuki center': ['tsuki-center.webp', 'tsuki-center-dark.webp'], 'panda games': ['panda-games.webp', 'panda-games-dark.webp'],
-  'metropolis center': ['metropolis-center.webp', 'metropolis-center-dark.webp'] };
+  'metropolis center': ['metropolis-center.webp', 'metropolis-center-dark.webp'],
+  'dark ritual tcg': 'dark-ritual.webp', 'dark ritual': 'dark-ritual.webp' };
 // Cadenas: cualquier tienda cuyo nombre empiece así lleva el mismo logo
 const CHAINS = [['jupiter', JUPITER]];
 const logoOf = e => { const n = norm(e.store).trim(), v = LOGOS[n] || CHAINS.find(([p]) => n.startsWith(p))?.[1]; return v && (Array.isArray(v) ? v : [v, v]); };
