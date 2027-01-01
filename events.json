@@ -1,21 +1,7 @@
 {
-"updated": "2026-12-31T23:57",
+"updated": "2027-01-01T07:08",
 "source": "pokedata.ovh",
 "events": [
-{
-"id": "5e3aeffc-1bae-4e7f-960f-66d81ae50a00",
-"name": "Torneo Fin de Año",
-"type": "chal",
-"game": "tcg",
-"start": "2026-12-31T10:00",
-"store": "La Cueva Roja",
-"city": "Dos Hermanas",
-"region": "Andalucía",
-"lat": 37.2859,
-"lon": -5.91428,
-"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/26-12-025737/",
-"maps": "https://www.google.com/maps/search/?api=1&query=37.2859,-5.91428"
-},
 {
 "id": "6a1ce964-f537-401d-bfb6-12d974599106",
 "name": "eLeagueCup",
@@ -407,6 +393,34 @@
 "lon": 2.17625,
 "url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013411/",
 "maps": "https://www.google.com/maps/search/?api=1&query=41.5873,2.17625"
+},
+{
+"id": "80987871-f47d-41fd-b156-4fc3d951936d",
+"name": "Challenge Enero",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-09T17:30",
+"store": "Dark Ritual TCG",
+"city": "Pinto",
+"region": "Comunidad de Madrid",
+"lat": 40.2382,
+"lon": -3.70047,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013865/",
+"maps": "https://www.google.com/maps/search/?api=1&query=40.2382,-3.70047"
+},
+{
+"id": "cf2243f8-88a3-4f46-8b8d-10f687ac8088",
+"name": "Desafío de Liga Coruña",
+"type": "chal",
+"game": "tcg",
+"start": "2027-01-09T17:30",
+"store": "Metrópolis Cómics Coruña",
+"city": "A Coruna",
+"region": "Galicia",
+"lat": 43.3558,
+"lon": -8.39972,
+"url": "https://www.pokemon.com/us/pokemon-trainer-club/play-pokemon-tournaments/27-01-013663/",
+"maps": "https://www.google.com/maps/search/?api=1&query=43.3558,-8.39972"
 },
 {
 "id": "89dfa7d4-96ef-48e9-a873-a020dfdf281b",
