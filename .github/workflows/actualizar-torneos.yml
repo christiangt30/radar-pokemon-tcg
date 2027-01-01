@@ -2,8 +2,8 @@ name: Actualizar torneos
 
 on:
   schedule:
-    # Dos veces al día, a las 05:17 y 17:17 UTC (06:17 y 18:17 en invierno, 07:17 y 19:17 en verano, hora de Madrid)
-    - cron: "17 5,17 * * *"
+    # Cada 3 horas, a los 17 minutos (00:17, 03:17, 06:17… UTC)
+    - cron: "17 */3 * * *"
   workflow_dispatch: # permite lanzarla a mano desde la pestaña Actions
 
 permissions:
