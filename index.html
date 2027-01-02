@@ -399,7 +399,7 @@ function logoInfo(f) {
   return def;
 }
 // Todos los logos: mismo margen derecho que el texto, centrados en la altura del texto y con un tamaño que se ve parecido sea cual sea su forma
-const LOGO_BASE = 70, LOGO_INK = 0.37, LOGO_MAX_H = 78, LOGO_MAX_W = 130, LOGO_GAP = 24;
+const LOGO_BASE = 74, LOGO_INK = 0.37, LOGO_MAX_H = 80, LOGO_MAX_W = 125, LOGO_GAP = 24;
 function placeLogos() {
   document.querySelectorAll('#list .ev.haslogo').forEach(c => {
     const lg = c.querySelector('.lg'); if (!lg) return;
@@ -413,7 +413,8 @@ function placeLogos() {
     const top = rows[0].top, bottom = rows[rows.length - 1].bottom, mid = (top + bottom) / 2;
     // Tamaño: un logo cuadrado mide LOGO_BASE de lado; los alargados crecen menos a lo ancho de lo que encogen a lo alto,
     // porque a igual superficie un logo ancho parece más grande que uno cuadrado o alto
-    let w = LOGO_BASE * Math.pow(ratio, 0.35) * Math.min(1.1, Math.max(0.95, Math.pow(LOGO_INK / ink, 0.25))), h = w / ratio;
+    // Los logos con poco relleno (letras finas, mucho hueco) crecen un poco para no parecer más pequeños; los macizos no encogen
+    let w = LOGO_BASE * Math.pow(ratio, 0.3) * Math.min(1.15, Math.max(1, Math.pow(LOGO_INK / ink, 0.2))), h = w / ratio;
     const k = Math.min(1, LOGO_MAX_H / h, LOGO_MAX_W / w, (bottom - top) / h); w *= k; h *= k;
     // Si el texto de alguna línea a la altura del logo llega demasiado cerca, el logo se reduce (sin moverse de su sitio)
     let sc = 1;
