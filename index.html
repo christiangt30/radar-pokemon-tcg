@@ -398,8 +398,8 @@ function logoInfo(f) {
   im.src = 'logos/' + f;
   return def;
 }
-// Todos los logos: mismo margen derecho que el texto, centrados en la altura del texto y con un tamaño que compensa su peso visual
-const LOGO_AREA = 5200, LOGO_INK = 0.37, LOGO_MAX_H = 62, LOGO_MAX_W = 140, LOGO_GAP = 24;
+// Todos los logos: mismo margen derecho que el texto, centrados en la altura del texto y con un tamaño que se ve parecido sea cual sea su forma
+const LOGO_BASE = 70, LOGO_INK = 0.37, LOGO_MAX_H = 78, LOGO_MAX_W = 130, LOGO_GAP = 24;
 function placeLogos() {
   document.querySelectorAll('#list .ev.haslogo').forEach(c => {
     const lg = c.querySelector('.lg'); if (!lg) return;
@@ -411,7 +411,9 @@ function placeLogos() {
       return { end: t.width ? t.right : b.left, top: b.top, bottom: b.bottom };
     });
     const top = rows[0].top, bottom = rows[rows.length - 1].bottom, mid = (top + bottom) / 2;
-    let w = Math.sqrt(LOGO_AREA * Math.min(1.25, Math.max(0.85, Math.sqrt(LOGO_INK / ink))) * ratio), h = w / ratio;
+    // Tamaño: un logo cuadrado mide LOGO_BASE de lado; los alargados crecen menos a lo ancho de lo que encogen a lo alto,
+    // porque a igual superficie un logo ancho parece más grande que uno cuadrado o alto
+    let w = LOGO_BASE * Math.pow(ratio, 0.35) * Math.min(1.1, Math.max(0.95, Math.pow(LOGO_INK / ink, 0.25))), h = w / ratio;
     const k = Math.min(1, LOGO_MAX_H / h, LOGO_MAX_W / w, (bottom - top) / h); w *= k; h *= k;
     // Si el texto de alguna línea a la altura del logo llega demasiado cerca, el logo se reduce (sin moverse de su sitio)
     let sc = 1;
