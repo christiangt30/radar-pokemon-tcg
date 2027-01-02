@@ -379,40 +379,52 @@ const CHAINS = [['jupiter', JUPITER], ['distrito zero', ['distrito-zero.webp', '
 const logoOf = e => { const n = norm(e.store).trim(), v = LOGOS[n] || CHAINS.find(([p]) => n.startsWith(p))?.[1]; return v && (Array.isArray(v) ? v : [v, v]); };
 // Coloca cada logo en el hueco libre a la derecha del texto, sin pisar ninguna línea ni los enlaces.
 // Prueba cada tramo seguido de líneas (etiqueta, tienda, hora y lugar, nombre) y se queda con el que deja el logo más grande.
-const RATIO = new Map();
-function logoRatio(f) {
-  if (RATIO.has(f)) return RATIO.get(f);
-  RATIO.set(f, 2);
-  const im = new Image(); im.onload = () => { RATIO.set(f, im.naturalWidth / im.naturalHeight); placeLogos(); }; im.src = 'logos/' + f;
-  return 2;
+// Forma y "peso" de cada logo: proporción y cuánta superficie ocupa de verdad (un logo macizo pesa más que uno con letras finas)
+const LOGO_INFO = new Map();
+function logoInfo(f) {
+  if (LOGO_INFO.has(f)) return LOGO_INFO.get(f);
+  const def = { ratio: 2, ink: 0.37 }; LOGO_INFO.set(f, def);
+  const im = new Image();
+  im.onload = () => {
+    const info = { ratio: im.naturalWidth / im.naturalHeight, ink: 0.37 };
+    try {
+      const W = 64, H = Math.max(1, Math.round(W / info.ratio)), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, W, H);
+      const d = cx.getImageData(0, 0, W, H).data; let t = 0; for (let k = 3; k < d.length; k += 4) t += d[k];
+      info.ink = Math.min(0.9, Math.max(0.1, t / 255 / (W * H)));
+    } catch (_) {}
+    LOGO_INFO.set(f, info); placeLogos();
+  };
+  im.src = 'logos/' + f;
+  return def;
 }
-const LOGO_AREA = 5000, LOGO_MAX_H = 74, LOGO_MAX_W = 150;
+// Todos los logos: mismo margen derecho que el texto, centrados en la altura del texto y con un tamaño que compensa su peso visual
+const LOGO_AREA = 5200, LOGO_INK = 0.37, LOGO_MAX_H = 62, LOGO_MAX_W = 140, LOGO_GAP = 24;
 function placeLogos() {
   document.querySelectorAll('#list .ev.haslogo').forEach(c => {
     const lg = c.querySelector('.lg'); if (!lg) return;
     const cr = c.getBoundingClientRect(); if (!cr.width) return;
-    const right = cr.right - 18, gap = 24, vgap = 10, ratio = logoRatio(c.dataset.logo);
+    const pad = cr.right - c.querySelector('h4').getBoundingClientRect().right, right = cr.right - pad;
+    const { ratio, ink } = logoInfo(c.dataset.logo);
     const rows = [...c.children].filter(x => x !== lg && !x.classList.contains('links')).map(x => {
       const r = document.createRange(); r.selectNodeContents(x); const t = r.getBoundingClientRect(), b = x.getBoundingClientRect();
       return { end: t.width ? t.right : b.left, top: b.top, bottom: b.bottom };
     });
-    // Todos los logos buscan la misma superficie (alargados más anchos, cuadrados más altos), con topes de alto y ancho
-    let tw = Math.sqrt(LOGO_AREA * ratio), th = tw / ratio;
-    const k = Math.min(1, LOGO_MAX_H / th, LOGO_MAX_W / tw); tw *= k; th *= k;
-    let best = null;
-    for (let i = 0; i < rows.length; i++) for (let j = i; j < rows.length; j++) {
-      const span = rows.slice(i, j + 1), x = Math.max(...span.map(r => r.end)) + gap;
-      // Margen arriba y abajo cuando hay otra línea pegada, para que el logo respire
-      const top = rows[i].top + (i > 0 ? vgap : 0), bottom = rows[j].bottom - (j < rows.length - 1 ? vgap : 0);
-      const w = right - x, h = bottom - top;
-      if (w < 30 || h < 18) continue;
-      const sc = Math.min(1, w / tw, h / th);
-      if (!best || sc > best.sc + 1e-3) best = { sc, top, h };
+    const top = rows[0].top, bottom = rows[rows.length - 1].bottom, mid = (top + bottom) / 2;
+    let w = Math.sqrt(LOGO_AREA * Math.min(1.25, Math.max(0.85, Math.sqrt(LOGO_INK / ink))) * ratio), h = w / ratio;
+    const k = Math.min(1, LOGO_MAX_H / h, LOGO_MAX_W / w, (bottom - top) / h); w *= k; h *= k;
+    // Si el texto de alguna línea a la altura del logo llega demasiado cerca, el logo se reduce (sin moverse de su sitio)
+    let sc = 1;
+    for (let n = 0; n < 12; n++) {
+      const lt = mid - h * sc / 2, lb = mid + h * sc / 2, left = right - w * sc;
+      const end = Math.max(0, ...rows.filter(r => r.bottom > lt && r.top < lb).map(r => r.end));
+      if (end + LOGO_GAP <= left) break;
+      sc *= 0.92;
     }
-    if (!best || best.sc < 0.6) { lg.style.display = 'none'; return; }
-    const lw = tw * best.sc, lh = th * best.sc;
+    if (sc < 0.6) { lg.style.display = 'none'; return; }
+    const lw = w * sc, lh = h * sc;
     // Medidas en píxeles enteros: evita líneas finas al dibujar el logo en algunos móviles
-    Object.assign(lg.style, { display: 'block', left: Math.round(right - lw - cr.left) + 'px', top: Math.round(best.top + (best.h - lh) / 2 - cr.top) + 'px', width: Math.round(lw) + 'px', height: Math.round(lh) + 'px', backgroundPosition: 'center' });
+    Object.assign(lg.style, { display: 'block', left: Math.round(right - lw - cr.left) + 'px', top: Math.round(mid - lh / 2 - cr.top) + 'px', width: Math.round(lw) + 'px', height: Math.round(lh) + 'px', backgroundPosition: 'center' });
   });
 }
 let plT; addEventListener('resize', () => { clearTimeout(plT); plT = setTimeout(placeLogos, 120); });
