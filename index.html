@@ -375,7 +375,7 @@ const LOGOS = { 'somos juegos': 'somos-juegos.webp', 'kingdom wargames': KINGDOM
   'metropolis center': ['metropolis-center.webp', 'metropolis-center-dark.webp'],
   'dark ritual tcg': 'dark-ritual.webp', 'dark ritual': 'dark-ritual.webp' };
 // Cadenas: cualquier tienda cuyo nombre empiece así lleva el mismo logo
-const CHAINS = [['jupiter', JUPITER]];
+const CHAINS = [['jupiter', JUPITER], ['distrito zero', ['distrito-zero.webp', 'distrito-zero-dark.webp']]];
 const logoOf = e => { const n = norm(e.store).trim(), v = LOGOS[n] || CHAINS.find(([p]) => n.startsWith(p))?.[1]; return v && (Array.isArray(v) ? v : [v, v]); };
 // Coloca cada logo en el hueco libre a la derecha del texto, sin pisar ninguna línea ni los enlaces.
 // Prueba cada tramo seguido de líneas (etiqueta, tienda, hora y lugar, nombre) y se queda con el que deja el logo más grande.
