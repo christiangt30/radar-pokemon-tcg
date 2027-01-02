@@ -366,6 +366,8 @@ const place = e => {
   if (dis) return dis + ', ' + e.city;
   const r = SHORT[e.region] || e.region || ''; return !r || norm(r) === norm(e.city) ? e.city : e.city + ', ' + r;
 };
+// Versión de los logos: se cambia cada vez que se sustituye un logo, para que el navegador no siga mostrando el antiguo guardado
+const LOGO_V = '2027-01-02b';
 // Logos de tiendas (carpeta logos/), por nombre normalizado de la tienda
 // Un nombre de archivo, o [tema claro, tema oscuro] si el logo necesita otra versión sobre fondo oscuro
 const JUPITER = ['jupiter-juegos.webp', 'jupiter-juegos-dark.webp'];
@@ -395,7 +397,7 @@ function logoInfo(f) {
     } catch (_) {}
     LOGO_INFO.set(f, info); placeLogos();
   };
-  im.src = 'logos/' + f;
+  im.src = 'logos/' + f + '?v=' + LOGO_V;
   return def;
 }
 // Todos los logos: mismo margen derecho que el texto, centrados en la altura del texto y con un tamaño que se ve parecido sea cual sea su forma
@@ -443,7 +445,7 @@ const linkOf = (e, k) => {
 };
 function card(e) {
   const lg = logoOf(e);
-  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` data-logo="${lg[0]}" style="--logo:url('logos/${lg[0]}');--logo-d:url('logos/${lg[1]}')"` : ''}>
+  return `<article class="ev ${e.type}${lg ? ' haslogo' : ''}"${lg ? ` data-logo="${lg[0]}" style="--logo:url('logos/${lg[0]}?v=${LOGO_V}');--logo-d:url('logos/${lg[1]}?v=${LOGO_V}')"` : ''}>
     <span class="tag ${e.type}">${label(e.type)}</span>
     <h4>${esc(e.store)}</h4>
     <p class="meta"><span class="loc" title="${esc(e.city + ', ' + e.region)}">${esc(place(e))}</span></p>
